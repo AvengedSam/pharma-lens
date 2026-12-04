@@ -1,0 +1,7 @@
+pharma_lens:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('PHARMA_LENS_DATA', '../data') }}/pharma_lens.duckdb"
+      threads: 4

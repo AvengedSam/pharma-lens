@@ -1,0 +1,35 @@
+name: Part D download
+
+# data.cms.gov refuses some networks outside the US. GitHub's runners are in the US,
+# so Part D is downloaded here and handed back as an artifact.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  partd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install the pipeline
+        run: pip install -e .
+
+      - name: Download and land Part D
+        env:
+          PHARMA_LENS_DATA: ${{ runner.temp }}/data
+        run: python -I -u -m pharma_lens ingest partd
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: partd-lake
+          path: ${{ runner.temp }}/data/lake
+          retention-days: 7

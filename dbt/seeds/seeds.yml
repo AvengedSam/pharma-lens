@@ -1,0 +1,41 @@
+version: 2
+
+# Both files are written by `python -m pharma_lens ingest rxnav-history` and kept in Git,
+# so each NDC is looked up once. Codes stay text to keep their leading zeros.
+# fast: false because dbt-duckdb's fast loader (COPY without quote/escape options) fails on
+# product names with escaped quotes, such as 26GX0.625"" syringes.
+
+seeds:
+  - name: rxnav_ndc_status
+    description: RxNav's answer for Medicaid NDCs missing from the current RxNorm release.
+    config:
+      fast: false
+      column_types:
+        ndc: varchar
+        status: varchar
+        rxcui: varchar
+        concept_name: varchar
+        looked_up_on: date
+    columns:
+      - name: ndc
+        data_tests: [unique, not_null]
+
+  - name: rxnav_rxcui_ingredients
+    description: >
+      Ingredients (IN) for each RxCUI found above. method says which RxNav call answered:
+      related (the concept's relations) or history (a retired concept's history record).
+    config:
+      fast: false
+      column_types:
+        rxcui: varchar
+        ingredient_rxcui: varchar
+        ingredient_name: varchar
+        term_type: varchar
+        method: varchar
+        looked_up_on: date
+    columns:
+      - name: method
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [related, history]

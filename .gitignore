@@ -1,0 +1,15 @@
+# Local data: raw downloads, the lake and the DuckDB file never go in Git
+data/
+*.duckdb
+*.duckdb.wal
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml

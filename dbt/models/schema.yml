@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_medicaid__utilization
+    columns:
+      - name: utilization_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['FFSU', 'MCOU']
+      - name: quarter
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4]
+                quote: false
+      - name: ndc
+        data_tests:
+          - not_null
+
+  - name: stg_faers__drug_mentions
+    columns:
+      - name: role
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['PS', 'SS', 'C', 'I', 'DN']
+              config:
+                severity: warn
+
+  - name: int_faers__cases
+    columns:
+      - name: caseid
+        data_tests: [unique, not_null]
+      - name: primaryid
+        data_tests: [unique, not_null]
+
+  - name: int_drug__ndc_map
+    columns:
+      - name: ndc
+        data_tests: [unique, not_null]
+      - name: drug_key
+        data_tests: [not_null]
+
+  - name: int_faers__drug_name_map
+    columns:
+      - name: match_method
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['active_ingredient', 'drug_name_exact', 'drug_name_stripped', 'unmatched']
+
+  - name: int_drug__drugs
+    columns:
+      - name: drug_key
+        data_tests: [unique, not_null]
+      - name: drug_name
+        data_tests: [not_null]

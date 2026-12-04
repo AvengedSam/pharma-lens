@@ -1,0 +1,41 @@
+version: 2
+
+# The lake is written by the Python ingest (src/pharma_lens). Every column is text there;
+# staging models type and rename. hive_partitioning is off because folder names like
+# year=2021 would otherwise clash with real columns.
+
+sources:
+  - name: lake
+    tables:
+      - name: medicaid_sdud
+        description: Medicaid State Drug Utilization Data, one file per year.
+        meta:
+          external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/medicaid/*/sdud.parquet', hive_partitioning = false, union_by_name = true)"
+      - name: faers_demo
+        meta:
+          external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/faers/demo/*/part.parquet', hive_partitioning = false, union_by_name = true)"
+      - name: faers_drug
+        meta:
+          external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/faers/drug/*/part.parquet', hive_partitioning = false, union_by_name = true)"
+      - name: faers_reac
+        meta:
+          external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/faers/reac/*/part.parquet', hive_partitioning = false, union_by_name = true)"
+      - name: faers_outc
+        meta:
+          external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/faers/outc/*/part.parquet', hive_partitioning = false, union_by_name = true)"
+      - name: faers_deleted
+        meta:
+          external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/faers/deleted/*/*.parquet', hive_partitioning = false, union_by_name = true)"
+      - name: rxnorm_rxnconso
+        meta:
+          external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/rxnorm/rxnconso/part.parquet')"
+      - name: rxnorm_rxnrel
+        meta:
+          external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/rxnorm/rxnrel/part.parquet')"
+      - name: rxnorm_rxnsat
+        meta:
+          external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/rxnorm/rxnsat/part.parquet')"
+      - name: loads
+        description: One line per landed file (source, period, URL, bytes, SHA-256, rows).
+        meta:
+          external_location: "read_json_auto('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/_loads/loads.jsonl')"
