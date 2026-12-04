@@ -1,0 +1,33 @@
+table 'Side effects by quarter'
+	lineageTag: caa8de0e-cc28-5136-8f64-f37a6e9a1032
+
+	/// FAERS cases naming the drug as a suspect, by the quarter FDA first received them.
+	measure 'Cases by quarter' = SUM ( 'Side effects by quarter'[Cases] )
+		formatString: #,0
+		lineageTag: 2c70f2e6-9e07-585d-ae35-f2d340e0ed65
+
+	column 'drug_key'
+		dataType: string
+		isHidden
+		lineageTag: 7ea15018-f45e-5524-a9ad-308945d72e3b
+		summarizeBy: none
+		sourceColumn: drug_key
+
+	column 'Quarter'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: e6b81b55-d84e-539f-957f-344f4b029ed0
+		summarizeBy: none
+		sourceColumn: quarter_start
+
+	column 'Cases'
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 1cac47eb-6ade-5923-ac78-83c892f380ca
+		summarizeBy: sum
+		sourceColumn: cases
+
+	partition 'Side effects by quarter' = m
+		mode: import
+		source = ServingFile("side_effects_quarterly")

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.1.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "PharmaLens"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "74de8d46-13fd-4af7-a1ae-575b9fca737d"
+  }
+}

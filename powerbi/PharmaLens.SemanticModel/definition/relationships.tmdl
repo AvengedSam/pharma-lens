@@ -1,0 +1,39 @@
+relationship a5680a70-e7cc-5f94-b147-e9afbde1d139
+	fromColumn: 'US spend'.'drug_key'
+	toColumn: 'Drug'.'drug_key'
+
+relationship 1a7f6eab-5b15-5b7d-95fc-2333a420f7f7
+	fromColumn: 'US spend'.'Year'
+	toColumn: 'Year'.'Year'
+
+relationship b529b614-e47d-5ec1-beed-2101a84cc900
+	fromColumn: 'US state spend'.'drug_key'
+	toColumn: 'Drug'.'drug_key'
+
+relationship 7b57c40f-867f-5cbd-9e39-3cc6fc5802dd
+	fromColumn: 'US state spend'.'Year'
+	toColumn: 'Year'.'Year'
+
+relationship 1ee9d9dc-b4ce-56ef-b56c-5a365a034f99
+	fromColumn: 'US state spend'.'State code'
+	toColumn: 'State'.'State code'
+
+relationship c0fcc4a2-96b1-5643-8e29-781f994ee69a
+	fromColumn: 'Side effects'.'drug_key'
+	toColumn: 'Drug'.'drug_key'
+
+relationship 35ebc6e8-3cb7-5ff8-9b14-83ef8d9bf887
+	fromColumn: 'Side effects'.'reaction_term'
+	toColumn: 'Side effect'.'Side effect'
+
+relationship 645c6127-6291-5be9-835f-581b67f885a7
+	fromColumn: 'Side effects by quarter'.'drug_key'
+	toColumn: 'Drug'.'drug_key'
+
+relationship 79bd815f-3131-5953-9790-5e1cdd656c26
+	fromColumn: 'India essential medicines'.'drug_key'
+	toColumn: 'Drug'.'drug_key'
+
+relationship a610e661-6246-580d-a6c3-bd19ba90e073
+	fromColumn: 'India ceiling prices'.'drug_key'
+	toColumn: 'Drug'.'drug_key'

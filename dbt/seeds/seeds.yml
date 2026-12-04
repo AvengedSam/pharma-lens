@@ -117,3 +117,20 @@ seeds:
                 values: ['word', 'part']
       - name: reason
         data_tests: [not_null]
+
+  - name: us_state_codes
+    description: >
+      The 50 states and DC with their FIPS codes (to join the Part D geography file) and a
+      position on a tile grid, for small state maps that need no map service.
+    config:
+      column_types:
+        state_fips: varchar
+        state_code: varchar
+        state_name: varchar
+        tile_row: integer
+        tile_col: integer
+    columns:
+      - name: state_fips
+        data_tests: [unique, not_null]
+      - name: state_code
+        data_tests: [unique, not_null]

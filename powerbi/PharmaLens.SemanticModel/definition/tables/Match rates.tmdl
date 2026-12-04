@@ -1,0 +1,90 @@
+table 'Match rates'
+	lineageTag: 5c474e9b-32ba-52c6-adcc-bd147f05795b
+
+	measure 'Matched share' = DIVIDE ( SUM ( 'Match rates'[Matched] ), SUM ( 'Match rates'[Total] ) )
+		formatString: 0.00%
+		lineageTag: 25220c86-e352-51cd-9b47-c42cc7d69d15
+
+	/// Share of Part D drug spending whose brand and generic names matched a drug.
+	measure 'Part D spending matched' = CALCULATE ( [Matched share], 'Match rates'[Source] = "partd", 'Match rates'[Measure] = "Spending USD on drugs, all years (annual file)" )
+		formatString: 0.0%
+		lineageTag: 883150c3-49a9-52c2-8c8d-984efea01023
+
+	/// Share of Medicaid reimbursed dollars whose NDC matched a drug.
+	measure 'Medicaid spending matched' = CALCULATE ( [Matched share], 'Match rates'[Source] = "medicaid", 'Match rates'[Measure] = "Reimbursed USD (unsuppressed rows)" )
+		formatString: 0.0%
+		lineageTag: a20c8a7c-d926-5b5a-86f3-907061cadf43
+
+	/// Share of FAERS primary suspect drug mentions that matched a drug.
+	measure 'FAERS mentions matched' = CALCULATE ( [Matched share], 'Match rates'[Source] = "faers", 'Match rates'[Measure] = "Primary suspect drug mentions" )
+		formatString: 0.0%
+		lineageTag: 4afc0dfc-09c9-5bc6-bd66-bac4e900622e
+
+	/// Share of NPPA ceiling price formulations that matched a drug.
+	measure 'India ceiling prices matched' = CALCULATE ( [Matched share], 'Match rates'[Source] = "nppa", 'Match rates'[Measure] = "Ceiling prices (formulations)" )
+		formatString: 0.0%
+		lineageTag: aa14e04b-d321-5d25-80d0-ac5091496dd1
+
+	measure 'Part D spending matched note' = "of Part D drug spending"
+		lineageTag: 88f68455-0797-5287-b36b-be9a3d661e7e
+
+	measure 'Medicaid spending matched note' = "of Medicaid dollars"
+		lineageTag: f1bd51a5-13fa-5307-a29b-801796140c51
+
+	measure 'FAERS mentions matched note' = "of suspect drug mentions"
+		lineageTag: 7fc374f2-a561-5e82-afe3-e632a4090acf
+
+	measure 'India ceiling prices matched note' = "of ceiling price formulations"
+		lineageTag: cc552d28-b9d2-54aa-9400-f38cf5f2280f
+
+	column 'Source'
+		dataType: string
+		lineageTag: ba8dd145-0ac9-5130-b36f-0a4c53549952
+		summarizeBy: none
+		sourceColumn: source
+
+	column 'Measure'
+		dataType: string
+		lineageTag: 82787eda-c9a2-54bb-9dd4-465627f1a2b1
+		summarizeBy: none
+		sourceColumn: measure
+
+	column 'Total'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 64229311-d199-5dd8-a139-6d5b91661542
+		summarizeBy: sum
+		sourceColumn: total
+
+	column 'Matched'
+		dataType: int64
+		formatString: #,0
+		lineageTag: d1392db2-d033-5338-8eff-12e485cac2ca
+		summarizeBy: sum
+		sourceColumn: matched
+
+	column 'Matched share stored'
+		dataType: double
+		formatString: 0.00%
+		isHidden
+		lineageTag: 084a6d80-f9eb-5401-a8f1-6b00c1b68839
+		summarizeBy: none
+		sourceColumn: matched_share
+
+	column 'Source name' =
+			SWITCH (
+			    'Match rates'[Source],
+			    "partd", "Medicare Part D",
+			    "medicaid", "Medicaid",
+			    "faers", "FAERS",
+			    "nlem", "India essential medicines",
+			    "nppa", "NPPA ceiling prices",
+			    'Match rates'[Source]
+			)
+		dataType: string
+		lineageTag: bf817dbc-eb2a-5f72-af54-ee373df921fe
+		summarizeBy: none
+
+	partition 'Match rates' = m
+		mode: import
+		source = ServingFile("match_rates")

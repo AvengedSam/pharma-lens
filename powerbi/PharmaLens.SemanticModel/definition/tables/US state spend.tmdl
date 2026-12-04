@@ -1,0 +1,57 @@
+table 'US state spend'
+	lineageTag: f33604c8-38b0-581e-80f3-222f4a4f16ec
+
+	/// Medicare Part D drug cost in the state.
+	measure 'State drug cost' = SUM ( 'US state spend'[Drug cost (USD)] )
+		formatString: \$#,0
+		lineageTag: 8fdb4b8b-c5b1-59d7-b69b-341ad146f8a2
+
+	/// Medicare Part D drug cost in the state, latest year.
+	measure 'State drug cost, latest year' =
+			VAR LatestYear = [Latest Part D year]
+			RETURN
+			    CALCULATE ( [State drug cost], REMOVEFILTERS ( 'Year' ), 'Year'[Year] = LatestYear )
+		formatString: \$#,0
+		lineageTag: 987bfaff-18bb-5909-bc78-a041f33e70b3
+
+	column 'drug_key'
+		dataType: string
+		isHidden
+		lineageTag: 9342f6ae-3638-5e2a-9cb0-5582a6b20ace
+		summarizeBy: none
+		sourceColumn: drug_key
+
+	column 'Year'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 5fb4b4de-e653-538b-87d4-6b4e0766db73
+		summarizeBy: none
+		sourceColumn: year
+
+	column 'State code'
+		dataType: string
+		isHidden
+		lineageTag: 6c686e91-627f-5010-b8ab-a8d108f31b1e
+		summarizeBy: none
+		sourceColumn: state_code
+
+	column 'Drug cost (USD)'
+		dataType: double
+		formatString: \$#,0
+		isHidden
+		lineageTag: f74d2481-24f5-5168-9a83-ea76b5f5fb29
+		summarizeBy: sum
+		sourceColumn: total_drug_cost_usd
+
+	column 'Claims'
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 49ab1506-1074-5226-906b-7e08820a9d27
+		summarizeBy: sum
+		sourceColumn: claims
+
+	partition 'US state spend' = m
+		mode: import
+		source = ServingFile("us_state_spend")

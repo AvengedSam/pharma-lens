@@ -1,0 +1,182 @@
+table 'US spend'
+	lineageTag: a0ae2ad1-1bf2-5187-be12-a186ef400f30
+
+	/// Medicare Part D gross drug spending, summed over brands.
+	measure 'Part D spending' = SUM ( 'US spend'[Part D spending (USD)] )
+		formatString: \$#,0
+		lineageTag: c8232084-db12-5efd-a625-52086e51e191
+
+	/// Medicaid amount reimbursed, state rows CMS did not suppress.
+	measure 'Medicaid reimbursed' = SUM ( 'US spend'[Medicaid reimbursed (USD)] )
+		formatString: \$#,0
+		lineageTag: 2566b0fd-f079-51c8-b662-13cd4736b815
+
+	measure 'Part D claims' = SUM ( 'US spend'[Part D claim count] )
+		formatString: #,0
+		lineageTag: 8f307a70-1c4e-50c7-8218-82c64e53ec4d
+
+	/// The latest year with Part D spending for the drugs in the current filter.
+	measure 'Latest Part D year' = CALCULATE ( MAX ( 'US spend'[Year] ), REMOVEFILTERS ( 'Year' ), NOT ISBLANK ( 'US spend'[Part D spending (USD)] ) )
+		formatString: 0
+		lineageTag: 40c29498-6491-5427-b720-57fc3dfb5abe
+
+	measure 'Part D spending, latest year' =
+			VAR LatestYear = [Latest Part D year]
+			RETURN
+			    CALCULATE ( [Part D spending], REMOVEFILTERS ( 'Year' ), 'Year'[Year] = LatestYear )
+		formatString: \$#,0
+		lineageTag: 06643342-b301-50d5-96d2-14343bc6fd6a
+
+	measure 'Part D spending, latest year label' = "Part D spending, " & [Latest Part D year]
+		lineageTag: cde18536-ca7f-52f0-bdea-197e286df593
+
+	/// Average share of state rows CMS suppressed (fewer than 11 prescriptions). Suppressed rows carry no spend, so Medicaid totals are a floor.
+	measure 'Medicaid suppressed share' = AVERAGE ( 'US spend'[Medicaid suppressed row share] )
+		formatString: 0.0%
+		lineageTag: c4fdaf71-cdb4-57bb-bd2c-a46d4c0b3ac1
+
+	measure 'Part D spending, prior year' =
+			VAR LatestYear = [Latest Part D year]
+			RETURN
+			    CALCULATE ( [Part D spending], REMOVEFILTERS ( 'Year' ), 'Year'[Year] = LatestYear - 1 )
+		formatString: \$#,0
+		lineageTag: 6930cbba-9b8c-546e-9cd7-e2263c7fcbc0
+
+	/// Change in Part D spending from the year before, as an arrow and a percentage.
+	measure 'Part D spending change' =
+			VAR LatestYear = [Latest Part D year]
+			VAR LatestValue = [Part D spending, latest year]
+			VAR PriorValue = [Part D spending, prior year]
+			VAR Change = DIVIDE ( LatestValue - PriorValue, PriorValue )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Change ),
+			        IF ( Change >= 0, UNICHAR ( 9650 ), UNICHAR ( 9660 ) ) & " "
+			            & FORMAT ( ABS ( Change ), "0.0%" ) & " vs " & ( LatestYear - 1 )
+			    )
+		lineageTag: d2170c54-0c01-5cde-8fcd-3fbaf8456973
+
+	measure 'Part D claims, latest year' =
+			VAR LatestYear = [Latest Part D year]
+			RETURN
+			    CALCULATE ( [Part D claims], REMOVEFILTERS ( 'Year' ), 'Year'[Year] = LatestYear )
+		formatString: #,0
+		lineageTag: 1312a2cc-e449-5e74-93d7-3c00f8bdeed6
+
+	measure 'Part D claims, prior year' =
+			VAR LatestYear = [Latest Part D year]
+			RETURN
+			    CALCULATE ( [Part D claims], REMOVEFILTERS ( 'Year' ), 'Year'[Year] = LatestYear - 1 )
+		formatString: #,0
+		lineageTag: 08b36ffe-11ad-5324-b99c-c0f59159b801
+
+	/// Change in Part D claims from the year before, as an arrow and a percentage.
+	measure 'Part D claims change' =
+			VAR LatestYear = [Latest Part D year]
+			VAR LatestValue = [Part D claims, latest year]
+			VAR PriorValue = [Part D claims, prior year]
+			VAR Change = DIVIDE ( LatestValue - PriorValue, PriorValue )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Change ),
+			        IF ( Change >= 0, UNICHAR ( 9650 ), UNICHAR ( 9660 ) ) & " "
+			            & FORMAT ( ABS ( Change ), "0.0%" ) & " vs " & ( LatestYear - 1 )
+			    )
+		lineageTag: d76117ca-872c-54ad-9245-f66d22300cc6
+
+	measure 'Part D spending (USD millions)' = DIVIDE ( [Part D spending], 1000000 )
+		formatString: #,0
+		lineageTag: 0bb41d02-6581-56aa-be20-d076080ff880
+
+	/// The drug with the most Medicare Part D spending in the latest year.
+	measure 'Top drug by Part D spending' =
+			VAR LatestYear = [Latest Part D year]
+			VAR Ranked =
+			    TOPN (
+			        1,
+			        ALL ( 'Drug'[Drug] ),
+			        CALCULATE ( [Part D spending], REMOVEFILTERS ( 'Year' ), 'Year'[Year] = LatestYear ),
+			        DESC
+			    )
+			RETURN
+			    MAXX ( Ranked, 'Drug'[Drug] )
+		lineageTag: fbf62826-71ef-5189-837b-2b40178f10d4
+
+	measure 'Top drug by Part D spending, sentence' =
+			VAR LatestYear = [Latest Part D year]
+			VAR TopDrug = [Top drug by Part D spending]
+			VAR TopSpend =
+			    CALCULATE ( [Part D spending], REMOVEFILTERS ( 'Year' ), 'Year'[Year] = LatestYear, 'Drug'[Drug] = TopDrug )
+			VAR AllSpend =
+			    CALCULATE ( [Part D spending], REMOVEFILTERS ( 'Year' ), 'Year'[Year] = LatestYear, REMOVEFILTERS ( 'Drug' ) )
+			RETURN
+			    "$" & FORMAT ( DIVIDE ( TopSpend, 1000000000 ), "0.0" ) & " billion in " & LatestYear & ", "
+			        & FORMAT ( DIVIDE ( TopSpend, AllSpend ), "0.0%" ) & " of all Part D drug spending."
+		lineageTag: 175e1def-b304-5db2-9550-721c11c1fe03
+
+	column 'drug_key'
+		dataType: string
+		isHidden
+		lineageTag: f8bb43ef-1a58-572e-93a6-b5fa2f5cc222
+		summarizeBy: none
+		sourceColumn: drug_key
+
+	column 'Year'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 535636a3-279b-5a58-b676-5f939a25b2fa
+		summarizeBy: none
+		sourceColumn: year
+
+	column 'Part D spending (USD)'
+		dataType: double
+		formatString: \$#,0
+		isHidden
+		lineageTag: 17a61236-13b0-510b-89b2-da3873c6c36f
+		summarizeBy: sum
+		sourceColumn: partd_spending_usd
+
+	column 'Part D claim count'
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 29d01723-f2ee-5759-b47d-6a7758be78cd
+		summarizeBy: sum
+		sourceColumn: partd_claims
+
+	column 'Medicaid reimbursed (USD)'
+		dataType: double
+		formatString: \$#,0
+		isHidden
+		lineageTag: e1710fd9-6337-526d-be8c-d4fcc92db061
+		summarizeBy: sum
+		sourceColumn: medicaid_reimbursed_usd
+
+	column 'Medicaid prescriptions'
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 782be521-fcd4-58f2-947c-4255065c8013
+		summarizeBy: sum
+		sourceColumn: medicaid_prescriptions
+
+	column 'Medicaid suppressed row share'
+		dataType: double
+		formatString: 0.0%
+		isHidden
+		lineageTag: 61d07ea0-bcdf-5e84-a68b-8044e1ee21f5
+		summarizeBy: none
+		sourceColumn: medicaid_suppressed_share
+
+	column 'Medicaid quarters'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 4665323d-edb1-5d76-81c7-da9819cacce5
+		summarizeBy: none
+		sourceColumn: medicaid_quarters
+
+	partition 'US spend' = m
+		mode: import
+		source = ServingFile("us_spend_yearly")

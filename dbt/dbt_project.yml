@@ -8,11 +8,25 @@ test-paths: ["tests"]
 seed-paths: ["seeds"]
 macro-paths: ["macros"]
 
+vars:
+  # MedDRA allows publications under 1,000 terms; serving/ keeps this many side effect terms
+  published_reaction_terms: 950
+  # the small Parquet files Power BI and the live page read, kept in Git
+  serving_dir: ../serving
+
 models:
   pharma_lens:
     staging:
       +materialized: view
     intermediate:
       +materialized: table
+    marts:
+      +materialized: table
     quality:
       +materialized: table
+    serve:
+      +materialized: external
+      +options:
+        format: parquet
+        compression: zstd
+        row_group_size: 20000

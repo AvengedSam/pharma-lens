@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.153.json",
+  "name": "PharmaLensAqua-ebb6662ab6.json",
+  "dataColors": [
+    "#009AA0",
+    "#8A6FD0",
+    "#E0566F",
+    "#5BB8D6",
+    "#0B6E73",
+    "#B0A6E3",
+    "#F2A0AE",
+    "#8A9AA1"
+  ],
+  "good": "#009AA0",
+  "neutral": "#8A9AA1",
+  "bad": "#E0566F",
+  "maximum": "#4DBDC0",
+  "center": "#A8DEDF",
+  "minimum": "#F1FAFA",
+  "null": "#FFFFFF",
+  "foreground": "#1F2D33",
+  "foregroundNeutralSecondary": "#5B6B73",
+  "foregroundNeutralTertiary": "#8A9AA1",
+  "background": "#FFFFFF",
+  "backgroundLight": "#E4EDEF",
+  "backgroundNeutral": "#D5E3E6",
+  "tableAccent": "#009AA0",
+  "textClasses": {
+    "callout": {
+      "fontSize": 22,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F2D33"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F2D33"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F2D33"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#1F2D33"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+/// Base URL of the Parquet files in serving/, ending in a slash: the repo on GitHub, or
+/// http://localhost:8000/ while running python -m http.server in a local serving/ folder.
+expression ServingFolder = "https://raw.githubusercontent.com/AvengedSam/pharma-lens/main/serving/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: fdad2962-e57a-5fe0-82ec-e01772168545
+
+	annotation PBI_ResultType = Text
+
+/// Reads one Parquet file from ServingFolder. Web.Contents with a fixed base and a RelativePath
+/// keeps the source static, so the model can refresh in the Power BI service too.
+/// Parquet.Document needs the whole file in memory, hence Binary.Buffer.
+expression ServingFile =
+		(name as text) as table =>
+		let
+		    Bytes = Binary.Buffer(Web.Contents(ServingFolder, [RelativePath = name & ".parquet"]))
+		in
+		    Parquet.Document(Bytes)
+	lineageTag: 8b33dac9-cfba-5c3d-a97c-d9b5ef0a7a19
+
+	annotation PBI_ResultType = Function

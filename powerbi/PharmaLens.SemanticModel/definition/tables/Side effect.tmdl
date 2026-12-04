@@ -1,0 +1,28 @@
+table 'Side effect'
+	lineageTag: dc2a2e9b-d124-5e2f-8a83-18af3f877f79
+
+	column 'Side effect'
+		dataType: string
+		lineageTag: fc0cf5ed-6d2a-528e-82d9-0bdef942ef10
+		summarizeBy: none
+		sourceColumn: reaction_term
+
+	column 'Cases'
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 9c987549-8aa2-5240-9a1e-e7d33224901d
+		summarizeBy: sum
+		sourceColumn: cases
+
+	column 'Drugs flagged'
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 037577c6-03d7-59a1-8010-c565ed220a5b
+		summarizeBy: sum
+		sourceColumn: flagged_drugs
+
+	partition 'Side effect' = m
+		mode: import
+		source = ServingFile("side_effect_terms")

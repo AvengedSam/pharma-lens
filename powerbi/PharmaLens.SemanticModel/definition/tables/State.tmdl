@@ -1,0 +1,53 @@
+table 'State'
+	lineageTag: ade9740a-3a94-55e6-b3f9-3f59ea6f9461
+
+	/// Column of the state in the tile map.
+	measure 'Tile x' = MAX ( 'State'[Tile column] )
+		formatString: 0
+		lineageTag: 34fdac62-7c4c-58e0-b0f9-51754153afdd
+
+	/// Row of the state in the tile map.
+	measure 'Tile y' = MAX ( 'State'[Tile row] )
+		formatString: 0
+		lineageTag: 11809bc3-5ff6-50df-8311-054b399a411e
+
+	/// The state's two-letter code, for the tile map cell it sits in.
+	measure 'State tile label' = IF ( HASONEVALUE ( 'State'[State code] ), VALUES ( 'State'[State code] ) )
+		lineageTag: 75356760-bce5-5548-a391-46e8da278a07
+
+	column 'State code'
+		dataType: string
+		lineageTag: 95310841-0510-58da-88a0-02cb93c61666
+		summarizeBy: none
+		sourceColumn: state_code
+
+	column 'State FIPS'
+		dataType: string
+		isHidden
+		lineageTag: 5bfca6ec-c8ad-5307-b28d-989b134b37ed
+		summarizeBy: none
+		sourceColumn: state_fips
+
+	column 'State'
+		dataType: string
+		lineageTag: 364a5b8b-d6e4-520b-b74e-c12f93fb4038
+		summarizeBy: none
+		sourceColumn: state_name
+
+	column 'Tile row'
+		dataType: int64
+		isHidden
+		lineageTag: 7f45df33-2bfd-5c33-9693-830467aa3da5
+		summarizeBy: none
+		sourceColumn: tile_row
+
+	column 'Tile column'
+		dataType: int64
+		isHidden
+		lineageTag: 0cb69658-3fc7-51b3-a78c-1ac6f4c83f03
+		summarizeBy: none
+		sourceColumn: tile_col
+
+	partition 'State' = m
+		mode: import
+		source = ServingFile("us_states")

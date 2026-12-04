@@ -1,0 +1,38 @@
+table 'Source freshness'
+	lineageTag: f50f7a33-e2bd-5da0-8b39-d62e32c80939
+
+	column 'Source'
+		dataType: string
+		lineageTag: cdf577e6-df21-5d21-a069-43ce42ac9ab5
+		summarizeBy: none
+		sourceColumn: source
+
+	column 'Publisher'
+		dataType: string
+		lineageTag: 008f6834-d2aa-5cd4-8fbf-d3371c4666eb
+		summarizeBy: none
+		sourceColumn: publisher
+
+	column 'Latest period'
+		dataType: string
+		lineageTag: 14738242-90d8-5245-b6cb-0c20a6229b97
+		summarizeBy: none
+		sourceColumn: latest_period
+
+	column 'Latest period end'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 26bbe53f-8ab9-50e9-93fe-382be48bf930
+		summarizeBy: none
+		sourceColumn: latest_period_end
+
+	column 'Rows'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 482435f4-f996-51b1-82a9-727616d1570b
+		summarizeBy: sum
+		sourceColumn: rows
+
+	partition 'Source freshness' = m
+		mode: import
+		source = ServingFile("source_freshness")

@@ -1,0 +1,19 @@
+table Year
+	lineageTag: 8b21e82b-7d8e-55f9-8245-5b9b3deacebc
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: d781a2a4-a400-5a4f-beda-7d1f732dc678
+		summarizeBy: none
+		sourceColumn: Year
+
+	partition Year = m
+		mode: import
+		source =
+				let
+				    Spend = ServingFile("us_spend_yearly"),
+				    Years = Table.Distinct(Table.SelectColumns(Spend, {"year"})),
+				    Renamed = Table.RenameColumns(Years, {{"year", "Year"}})
+				in
+				    Renamed

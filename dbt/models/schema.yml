@@ -161,3 +161,118 @@ models:
           - accepted_values:
               arguments:
                 values: ['2011-12', '2022-23']
+
+  # stage 5: the star schema
+
+  - name: dim_drug
+    description: One row per drug, with flags for which sources hold data for it.
+    columns:
+      - name: drug_key
+        data_tests: [unique, not_null]
+      - name: drug_name
+        data_tests: [not_null]
+
+  - name: dim_drug_alias
+    columns:
+      - name: drug_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug')
+                field: drug_key
+      - name: alias
+        data_tests: [not_null]
+
+  - name: dim_us_state
+    columns:
+      - name: state_code
+        data_tests: [unique, not_null]
+
+  - name: fct_partd_spend
+    columns:
+      - name: drug_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug')
+                field: drug_key
+
+  - name: fct_partd_state_spend
+    columns:
+      - name: drug_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug')
+                field: drug_key
+      - name: state_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_us_state')
+                field: state_code
+
+  - name: fct_medicaid_spend
+    columns:
+      - name: drug_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug')
+                field: drug_key
+
+  - name: fct_faers_drug_reactions
+    columns:
+      - name: drug_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug')
+                field: drug_key
+      - name: reaction_term
+        data_tests: [not_null]
+      - name: is_signal
+        data_tests: [not_null]
+
+  - name: fct_faers_drug_quarters
+    columns:
+      - name: drug_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug')
+                field: drug_key
+      - name: quarter_start
+        data_tests: [not_null]
+
+  - name: fct_india_essential_medicines
+    columns:
+      - name: drug_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug')
+                field: drug_key
+
+  - name: fct_india_ceiling_prices
+    columns:
+      - name: drug_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug')
+                field: drug_key
+
+  - name: int_faers__published_terms
+    columns:
+      - name: reaction_term
+        data_tests: [unique, not_null]

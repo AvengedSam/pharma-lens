@@ -1,0 +1,74 @@
+table 'India ceiling prices'
+	lineageTag: 7335e000-287f-5278-afd6-e5c93e3b0e33
+
+	/// Formulations of the drug with an NPPA ceiling price.
+	measure 'India ceiling price formulations' = COUNTROWS ( 'India ceiling prices' )
+		formatString: #,0
+		lineageTag: c44b9cff-0ca6-54f5-abe6-8eb4350914f1
+
+	column 'drug_key'
+		dataType: string
+		isHidden
+		lineageTag: 564d8ed1-f74a-53d4-8e24-319daeb12d14
+		summarizeBy: none
+		sourceColumn: drug_key
+
+	column 'Medicine'
+		dataType: string
+		lineageTag: d1f80bb7-de18-5a37-bde6-26580691e642
+		summarizeBy: none
+		sourceColumn: medicine
+
+	column 'Dosage form and strength'
+		dataType: string
+		lineageTag: 543b6f80-aba5-56df-b137-1ab6509de7bb
+		summarizeBy: none
+		sourceColumn: dosage_form_strength
+
+	column 'Unit'
+		dataType: string
+		lineageTag: ad3202cd-d7eb-57ab-b293-ec61d2538121
+		summarizeBy: none
+		sourceColumn: unit
+
+	column 'Ceiling price (INR)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f6851d4e-8c07-5afc-8398-4fc32bf0ae63
+		summarizeBy: none
+		sourceColumn: ceiling_price_inr
+
+	column 'Notification'
+		dataType: string
+		isHidden
+		lineageTag: f0404eb5-5fef-50df-990e-80af54db4468
+		summarizeBy: none
+		sourceColumn: notification
+
+	column 'Notified on'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		isHidden
+		lineageTag: 3461de9c-ba88-5d4f-99ea-88e9ce902660
+		summarizeBy: none
+		sourceColumn: notified_on
+
+	column 'Effective from'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		isHidden
+		lineageTag: 16234672-ba4f-560f-93ea-d1df782b65ea
+		summarizeBy: none
+		sourceColumn: effective_from
+
+	column 'Row number'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 4fe7dbf0-0a92-5c27-a9aa-df6d035c0626
+		summarizeBy: none
+		sourceColumn: sl_no
+
+	partition 'India ceiling prices' = m
+		mode: import
+		source = ServingFile("india_ceiling_prices")

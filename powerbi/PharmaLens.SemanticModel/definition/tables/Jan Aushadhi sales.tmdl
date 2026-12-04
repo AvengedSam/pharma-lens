@@ -1,0 +1,55 @@
+table 'Jan Aushadhi sales'
+	lineageTag: dfa413ca-0398-57c4-806e-9fd0e9b03722
+
+	/// Sales through Jan Aushadhi stores (government generic medicine stores), crore INR. Not India's drug sales.
+	measure 'Jan Aushadhi store sales' = SUM ( 'Jan Aushadhi sales'[Sales (crore INR)] )
+		formatString: #,0.0
+		lineageTag: d3ce8977-7da0-52e0-8b0e-ff0de55bddde
+
+	column 'State'
+		dataType: string
+		lineageTag: a64f2159-e5c9-526e-8a1a-96fb6d6148bc
+		summarizeBy: none
+		sourceColumn: state
+
+	column 'Financial year'
+		dataType: string
+		lineageTag: 4b135bfd-b7f8-5ec6-815a-8cb679428a39
+		summarizeBy: none
+		sourceColumn: financial_year
+		sortByColumn: 'Financial year start'
+
+	column 'Financial year start'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 13feaefc-fa0f-5a16-896a-cb9f7a11e6c1
+		summarizeBy: none
+		sourceColumn: financial_year_start
+
+	column 'Sales (crore INR)'
+		dataType: double
+		formatString: #,0.0
+		isHidden
+		lineageTag: 4349290d-3995-55a5-a185-52e003d0a9ab
+		summarizeBy: sum
+		sourceColumn: sales_crore_inr
+
+	column 'Release'
+		dataType: string
+		isHidden
+		lineageTag: 61542a83-ff80-53c8-b293-b058575b8b5b
+		summarizeBy: none
+		sourceColumn: release
+
+	column 'Released on'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		isHidden
+		lineageTag: da44a4fb-0c26-585f-8e60-6f48867d5c42
+		summarizeBy: none
+		sourceColumn: released_on
+
+	partition 'Jan Aushadhi sales' = m
+		mode: import
+		source = ServingFile("india_janaushadhi_sales")

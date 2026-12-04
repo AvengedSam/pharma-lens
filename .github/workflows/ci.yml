@@ -1,0 +1,38 @@
+name: CI
+
+# Runs on every push: the dbt project must parse, and the published files in serving/ must
+# pass their checks (unique keys, every drug known, under 1,000 side effect terms, PRR
+# recomputes, match rates). The full data build needs about 10 GB of downloads, so it runs
+# locally; see docs/decisions/0007-no-scheduled-full-refresh.md.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: pip install -e ".[test]"
+
+      - name: dbt parse
+        working-directory: dbt
+        env:
+          PHARMA_LENS_DATA: ${{ runner.temp }}/data
+        run: |
+          mkdir -p "$PHARMA_LENS_DATA"
+          dbt parse --profiles-dir .
+
+      - name: Tests
+        run: python -m pytest -q

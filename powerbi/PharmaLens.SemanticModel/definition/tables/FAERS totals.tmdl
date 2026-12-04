@@ -1,0 +1,38 @@
+table 'FAERS totals'
+	lineageTag: 8de56f77-0260-579a-81c4-0ee5930d22b9
+
+	column 'Total cases'
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 325485bf-e499-5811-b949-d952e8116429
+		summarizeBy: none
+		sourceColumn: total_cases
+
+	column 'First quarter'
+		dataType: dateTime
+		formatString: mmm yyyy
+		isHidden
+		lineageTag: 46aba74c-ce14-5273-a080-7dd8ee597fa2
+		summarizeBy: none
+		sourceColumn: first_quarter_start
+
+	column 'Last quarter'
+		dataType: dateTime
+		formatString: mmm yyyy
+		isHidden
+		lineageTag: 29fea778-1059-5fb7-b0d5-29bfdc1eb292
+		summarizeBy: none
+		sourceColumn: last_quarter_start
+
+	column 'Published terms'
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 47a35944-c021-5570-b0c3-67a94580a5dd
+		summarizeBy: none
+		sourceColumn: published_terms
+
+	partition 'FAERS totals' = m
+		mode: import
+		source = ServingFile("side_effect_totals")

@@ -1,0 +1,254 @@
+table 'Side effects'
+	lineageTag: f8b9adf4-8a69-52ec-8a2e-e48d8b04d4e1
+
+	/// FAERS cases that name the drug as a suspect and report the side effect (a).
+	measure 'Cases with side effect' = SUM ( 'Side effects'[Cases] )
+		formatString: #,0
+		lineageTag: 66b2529d-056b-5e82-a65e-904f79855329
+
+	/// FAERS cases that name the drug as a suspect and report at least one side effect.
+	measure 'Drug cases' = SUM ( 'Drug'[FAERS cases] )
+		formatString: #,0
+		lineageTag: d2b868b6-0957-5556-b9f1-badd0d7b60dc
+
+	/// FAERS cases that report the side effect, with any suspect drug.
+	measure 'Side effect cases' = SUM ( 'Side effect'[Cases] )
+		formatString: #,0
+		lineageTag: acab71c7-b0a2-5218-905b-b27b87bff29f
+
+	/// FAERS cases with a matched suspect drug and at least one side effect: the base for every PRR.
+	measure 'All cases' = MAX ( 'FAERS totals'[Total cases] )
+		formatString: #,0
+		lineageTag: ed0e6a1f-5a01-5812-bbdf-692f39b9ba2f
+
+	/// Proportional reporting ratio: how much more often the side effect is reported with this drug than with all other drugs. Recomputed here from the counts; the dbt model stores the same number.
+	measure 'PRR' =
+			VAR WithBoth = [Cases with side effect]
+			VAR WithDrug = [Drug cases]
+			VAR WithSideEffect = [Side effect cases]
+			VAR AllCases = [All cases]
+			RETURN
+			    IF (
+			        HASONEVALUE ( 'Drug'[drug_key] )
+			            && HASONEVALUE ( 'Side effect'[Side effect] )
+			            && WithBoth >= 3,
+			        DIVIDE (
+			            DIVIDE ( WithBoth, WithDrug ),
+			            DIVIDE ( WithSideEffect - WithBoth, AllCases - WithDrug )
+			        )
+			    )
+		formatString: 0.00
+		lineageTag: 679b09e8-ec9d-5930-90f3-5bf2132afa02
+
+	/// Chi-square with Yates' correction.
+	measure 'Chi-square' =
+			VAR WithBoth = CONVERT ( [Cases with side effect], DOUBLE )
+			VAR WithDrug = CONVERT ( [Drug cases], DOUBLE )
+			VAR WithSideEffect = CONVERT ( [Side effect cases], DOUBLE )
+			VAR AllCases = CONVERT ( [All cases], DOUBLE )
+			VAR DrugOnly = WithDrug - WithBoth
+			VAR SideEffectOnly = WithSideEffect - WithBoth
+			VAR Neither = AllCases - WithDrug - WithSideEffect + WithBoth
+			VAR Numerator =
+			    AllCases * POWER ( MAX ( ABS ( WithBoth * Neither - DrugOnly * SideEffectOnly ) - AllCases / 2, 0 ), 2 )
+			VAR Denominator = WithDrug * ( AllCases - WithDrug ) * WithSideEffect * ( AllCases - WithSideEffect )
+			RETURN
+			    IF (
+			        HASONEVALUE ( 'Drug'[drug_key] )
+			            && HASONEVALUE ( 'Side effect'[Side effect] )
+			            && WithBoth >= 3,
+			        DIVIDE ( Numerator, Denominator )
+			    )
+		formatString: #,0.0
+		lineageTag: 6526ae56-2492-5918-a35f-368dbe5742c9
+
+	/// Evans (2001) rule: PRR at least 2, chi-square at least 4, at least 3 cases. A signal means the side effect is reported unusually often with the drug. It doesn't prove the drug caused it.
+	measure 'Signal' =
+			IF (
+			    [PRR] >= 2 && [Chi-square] >= 4 && [Cases with side effect] >= 3,
+			    "Signal"
+			)
+		lineageTag: b8c43892-7b66-5818-8733-e1a1d4a33bd1
+
+	measure 'Side effect pairs' = COUNTROWS ( 'Side effects' )
+		formatString: #,0
+		lineageTag: b6a6fdff-5a00-50c4-bab8-62ba23519ef0
+
+	/// Drug and side effect pairs that meet the signal rule.
+	measure 'Side effect signals' = CALCULATE ( COUNTROWS ( 'Side effects' ), 'Side effects'[Is signal] = TRUE () )
+		formatString: #,0
+		lineageTag: e526c3d5-6d5c-551d-83b7-5fe47415a3c0
+
+	/// FAERS cases with a matched suspect drug and at least one side effect.
+	measure 'FAERS cases analysed' = [All cases]
+		formatString: #,0
+		lineageTag: 52a1c03c-44d7-5ff0-8314-231988177636
+
+	/// FAERS cases that name the drug as a suspect and report at least one side effect.
+	measure 'FAERS cases naming this drug' = [Drug cases]
+		formatString: #,0
+		lineageTag: 19f0ce85-29e6-583e-a414-c6762e7dd220
+
+	/// Largest gap between the PRR stored by dbt and the PRR recomputed in DAX from the published counts. Should be under 0.0001 (rounding).
+	measure 'PRR largest difference from dbt' =
+			VAR AllCases = [All cases]
+			RETURN
+			    MAXX (
+			        'Side effects',
+			        VAR WithBoth = 'Side effects'[Cases]
+			        VAR WithDrug = RELATED ( 'Drug'[FAERS cases] )
+			        VAR WithSideEffect = RELATED ( 'Side effect'[Cases] )
+			        VAR Recomputed =
+			            DIVIDE (
+			                DIVIDE ( WithBoth, WithDrug ),
+			                DIVIDE ( WithSideEffect - WithBoth, AllCases - WithDrug )
+			            )
+			        RETURN
+			            IF ( NOT ISBLANK ( Recomputed ), ABS ( 'Side effects'[PRR stored] - Recomputed ) )
+			    )
+		formatString: 0.0000
+		lineageTag: 19d984fc-6c33-58ed-9f9d-293fe25e6b43
+
+	/// Passed when every PRR recomputed in DAX matches the PRR dbt stored, to within 0.001.
+	measure 'PRR check result' =
+			IF (
+			    [PRR largest difference from dbt] < 0.001,
+			    "Passed",
+			    "Check failed"
+			)
+		lineageTag: 4ec27789-9887-5ff4-a641-e21944d515c5
+
+	measure 'PRR check note' = "Largest gap " & FORMAT ( [PRR largest difference from dbt], "0.00000" ) & " vs dbt"
+		lineageTag: 4d9ae92a-6b38-5e0e-bfd4-e08c5c2c113b
+
+	measure 'FAERS period' =
+			VAR FirstQuarter = MIN ( 'FAERS totals'[First quarter] )
+			VAR LastQuarter = MAX ( 'FAERS totals'[Last quarter] )
+			RETURN
+			    "Received " & YEAR ( FirstQuarter ) & " Q" & QUARTER ( FirstQuarter )
+			        & " to " & YEAR ( LastQuarter ) & " Q" & QUARTER ( LastQuarter )
+		lineageTag: 65e6481b-dc7d-56d1-a15b-dd527f71f1b2
+
+	measure 'Side effect signals, all pairs note' = "of " & FORMAT ( [Side effect pairs], "#,0" ) & " pairs checked"
+		lineageTag: 1adc2518-c87b-54c6-a268-35195d49bd47
+
+	measure 'Side effect signals, this drug note' = "of " & FORMAT ( [Side effect pairs], "#,0" ) & " side effects reported"
+		lineageTag: bad8c983-cefd-59d1-aff7-64620ae7e9ea
+
+	/// The side effect in the most FAERS cases, with any suspect drug.
+	measure 'Most reported side effect' =
+			VAR Ranked =
+			    TOPN ( 1, ALL ( 'Side effect'[Side effect] ), CALCULATE ( SUM ( 'Side effect'[Cases] ) ), DESC )
+			RETURN
+			    MAXX ( Ranked, 'Side effect'[Side effect] )
+		lineageTag: 01b40807-1a3c-57c1-b381-71c5ea62df89
+
+	measure 'Most reported side effect, sentence' =
+			VAR TopTerm = [Most reported side effect]
+			VAR TopCases = CALCULATE ( SUM ( 'Side effect'[Cases] ), 'Side effect'[Side effect] = TopTerm )
+			RETURN
+			    FORMAT ( TopCases, "#,0" ) & " cases report it, "
+			        & FORMAT ( DIVIDE ( TopCases, [All cases] ), "0.0%" ) & " of all cases analysed."
+		lineageTag: 5bc59982-a38f-5804-81f9-92e5f1e937a6
+
+	measure 'Most reported side effect for this drug' =
+			VAR Reported =
+			    FILTER ( ALL ( 'Side effect'[Side effect] ), NOT ISBLANK ( [Cases with side effect] ) )
+			VAR Ranked = TOPN ( 1, Reported, [Cases with side effect], DESC )
+			RETURN
+			    IF ( HASONEVALUE ( 'Drug'[drug_key] ), MAXX ( Ranked, 'Side effect'[Side effect] ) )
+		lineageTag: 921620ef-e726-5537-b3cc-bbca32f3f8f1
+
+	measure 'Most reported side effect for this drug, sentence' =
+			VAR TopTerm = [Most reported side effect for this drug]
+			VAR TopCases = CALCULATE ( [Cases with side effect], 'Side effect'[Side effect] = TopTerm )
+			VAR DrugCases = [Drug cases]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( TopTerm ),
+			        FORMAT ( TopCases, "#,0" ) & " of the " & FORMAT ( DrugCases, "#,0" ) & " cases naming this drug ("
+			            & FORMAT ( DIVIDE ( TopCases, DrugCases ), "0%" ) & ") report it."
+			    )
+		lineageTag: 6d4823ea-060f-5c7d-a1e3-22d65c1baf90
+
+	/// The signal with the highest chi-square for the drug.
+	measure 'Strongest signal for this drug' =
+			VAR Signals = FILTER ( 'Side effects', 'Side effects'[Is signal] )
+			VAR Ranked = TOPN ( 1, Signals, 'Side effects'[Chi-square stored], DESC, 'Side effects'[Cases], DESC )
+			RETURN
+			    IF (
+			        HASONEVALUE ( 'Drug'[drug_key] ),
+			        COALESCE ( MAXX ( Ranked, 'Side effects'[reaction_term] ), "None" )
+			    )
+		lineageTag: 38d17f6b-9501-5f56-a503-4d601316d7eb
+
+	measure 'Strongest signal for this drug, sentence' =
+			VAR Signals = FILTER ( 'Side effects', 'Side effects'[Is signal] )
+			VAR Ranked = TOPN ( 1, Signals, 'Side effects'[Chi-square stored], DESC, 'Side effects'[Cases], DESC )
+			VAR TopPrr = MAXX ( Ranked, 'Side effects'[PRR stored] )
+			VAR TopCases = MAXX ( Ranked, 'Side effects'[Cases] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( 'Drug'[drug_key] ),
+			        IF (
+			            ISBLANK ( TopPrr ),
+			            "No side effect meets the signal rule for this drug.",
+			            "Reported " & FORMAT ( TopPrr, "0.0" ) & " times as often as with other drugs, in "
+			                & FORMAT ( TopCases, "#,0" ) & " cases."
+			        )
+			    )
+		lineageTag: 2b499a70-041c-5d93-a34f-b0f8665272d1
+
+	column 'drug_key'
+		dataType: string
+		isHidden
+		lineageTag: 4060a374-27b0-583d-8d2f-d1099c80df2a
+		summarizeBy: none
+		sourceColumn: drug_key
+
+	column 'reaction_term'
+		dataType: string
+		isHidden
+		lineageTag: b77bc115-b5d9-501f-a884-a845d4e66ba7
+		summarizeBy: none
+		sourceColumn: reaction_term
+
+	column 'Cases'
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 37769e36-2f9b-566a-a66a-a31a64d515a0
+		summarizeBy: sum
+		sourceColumn: cases
+
+	column 'PRR stored'
+		dataType: double
+		formatString: 0.00
+		isHidden
+		lineageTag: 1e5abf79-f3d4-535f-9d08-dc0fd47ffc4d
+		summarizeBy: none
+		sourceColumn: prr
+
+	column 'Chi-square stored'
+		dataType: double
+		formatString: #,0.0
+		isHidden
+		lineageTag: fea5b56a-1baf-5972-bb47-dfbaf7e3d446
+		summarizeBy: none
+		sourceColumn: chi_square
+
+	column 'Is signal'
+		dataType: boolean
+		isHidden
+		lineageTag: 97be19fe-5da8-5a1c-bfea-4a8255bd8dce
+		summarizeBy: none
+		sourceColumn: is_signal
+
+	column 'Signal status' = IF ( 'Side effects'[Is signal], "Signal", "Below the signal rule" )
+		dataType: string
+		lineageTag: a1c5a3b8-06f8-5747-ba60-fc9893961388
+		summarizeBy: none
+
+	partition 'Side effects' = m
+		mode: import
+		source = ServingFile("side_effects")

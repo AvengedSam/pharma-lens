@@ -1,0 +1,83 @@
+table 'Drug'
+	lineageTag: 9b639e2b-e242-5233-ad78-bc4034c4c7e9
+
+	/// Drugs with data in at least one source.
+	measure 'Drugs covered' = COUNTROWS ( 'Drug' )
+		formatString: #,0
+		lineageTag: dffc197e-9375-5410-b087-c0aa34f35265
+
+	measure 'Selected drug' = SELECTEDVALUE ( 'Drug'[Drug], "Pick a drug" )
+		lineageTag: abd2beb5-43d8-5878-b6e2-4969f465438a
+
+	measure 'Drugs covered note' = "with data in at least one source"
+		lineageTag: 1830edef-7d94-5506-bf60-470c8623ff1f
+
+	column 'drug_key'
+		dataType: string
+		isHidden
+		lineageTag: 71ac7084-1826-5615-bc35-02ed4f3aa589
+		summarizeBy: none
+		sourceColumn: drug_key
+
+	column 'Drug'
+		dataType: string
+		lineageTag: 4c1cb88b-9632-5ca2-b274-ca1665e355d7
+		summarizeBy: none
+		sourceColumn: drug_name
+
+	column 'Key type'
+		dataType: string
+		isHidden
+		lineageTag: a03b5cf5-c033-56b1-aa8a-ca815a96ee6f
+		summarizeBy: none
+		sourceColumn: key_type
+
+	column 'In Part D'
+		dataType: boolean
+		lineageTag: f6cd91a8-8d9a-59ba-bccb-ca6565b08eb7
+		summarizeBy: none
+		sourceColumn: has_partd
+
+	column 'In Medicaid'
+		dataType: boolean
+		lineageTag: 126941bb-9eb4-51c8-b462-2bd8bb9dcbcf
+		summarizeBy: none
+		sourceColumn: has_medicaid
+
+	column 'In FAERS'
+		dataType: boolean
+		lineageTag: 8b332bab-1373-563a-aa9f-8fdbd8bfbc89
+		summarizeBy: none
+		sourceColumn: has_faers
+
+	column 'On India essential medicines list'
+		dataType: boolean
+		lineageTag: a754c6ed-534e-5d7d-be1a-dd80aa30391f
+		summarizeBy: none
+		sourceColumn: is_essential_medicine_india
+
+	column 'Has India ceiling price'
+		dataType: boolean
+		lineageTag: abeecf28-ecc9-51c6-9cdd-e69a1ac578d3
+		summarizeBy: none
+		sourceColumn: has_ceiling_price_india
+
+	column 'Part D spending latest year (USD)'
+		dataType: double
+		formatString: \$#,0
+		isHidden
+		lineageTag: 863f70ce-b01b-5277-a9f6-79999e68aecd
+		summarizeBy: sum
+		sourceColumn: partd_spend_latest_year_usd
+
+	column 'FAERS cases'
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 4491383c-19de-50ae-843a-0edc9ad35782
+		summarizeBy: sum
+		sourceColumn: faers_cases
+
+	partition 'Drug' = m
+		mode: import
+		source = ServingFile("drugs")

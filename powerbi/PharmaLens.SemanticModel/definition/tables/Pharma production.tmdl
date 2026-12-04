@@ -1,0 +1,83 @@
+table 'Pharma production'
+	lineageTag: 50a953b3-9045-5a04-a94c-776eef5272c6
+
+	/// Index of Industrial Production, manufacture of pharmaceuticals. A production volume index, not sales.
+	measure 'Production index' = AVERAGE ( 'Pharma production'[Index] )
+		formatString: 0.0
+		lineageTag: 580fd1cf-1abb-54ac-864d-edb2a22cb8e1
+
+	measure 'Production index, latest month' =
+			VAR LatestMonth = CALCULATE ( MAX ( 'Pharma production'[Month] ), REMOVEFILTERS ( 'Pharma production' ) )
+			VAR LatestBase =
+			    CALCULATE (
+			        MAX ( 'Pharma production'[Base year] ),
+			        REMOVEFILTERS ( 'Pharma production' ),
+			        'Pharma production'[Month] = LatestMonth
+			    )
+			RETURN
+			    CALCULATE (
+			        AVERAGE ( 'Pharma production'[Index] ),
+			        REMOVEFILTERS ( 'Pharma production' ),
+			        'Pharma production'[Month] = LatestMonth,
+			        'Pharma production'[Base year] = LatestBase
+			    )
+		formatString: 0.0
+		lineageTag: 3a2eb133-e2a8-5fd9-9a77-b9e1e3633e97
+
+	measure 'Production index, sentence' =
+			VAR LatestMonth = CALCULATE ( MAX ( 'Pharma production'[Month] ), REMOVEFILTERS ( 'Pharma production' ) )
+			VAR LatestBase =
+			    CALCULATE (
+			        MAX ( 'Pharma production'[Base year] ),
+			        REMOVEFILTERS ( 'Pharma production' ),
+			        'Pharma production'[Month] = LatestMonth
+			    )
+			VAR Growth =
+			    CALCULATE (
+			        AVERAGE ( 'Pharma production'[Growth rate (%)] ),
+			        REMOVEFILTERS ( 'Pharma production' ),
+			        'Pharma production'[Month] = LatestMonth,
+			        'Pharma production'[Base year] = LatestBase
+			    )
+			VAR GrowthText =
+			    IF (
+			        NOT ISBLANK ( Growth ),
+			        IF ( Growth >= 0, " Up ", " Down " ) & FORMAT ( ABS ( Growth ), "0.0" ) & "% on a year earlier."
+			    )
+			RETURN
+			    FORMAT ( LatestMonth, "mmm yyyy" ) & ", base " & LatestBase & " = 100."
+			        & GrowthText & " Volume, not sales."
+		lineageTag: 766bd86e-b76e-555e-a46c-c14275c1c2b2
+
+	column 'Base year'
+		dataType: string
+		lineageTag: c2d33abb-9208-5b54-9bcb-96489449eceb
+		summarizeBy: none
+		sourceColumn: base_year
+
+	column 'Month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: fe0f3091-dc98-51bf-9b8c-159eaf0fe85c
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column 'Index'
+		dataType: double
+		formatString: 0.0
+		isHidden
+		lineageTag: 6e71bdfc-6ba6-52df-b7ac-28771fad304b
+		summarizeBy: none
+		sourceColumn: index_value
+
+	column 'Growth rate (%)'
+		dataType: double
+		formatString: 0.0
+		isHidden
+		lineageTag: e4687b95-f0e1-5a64-85a2-73c1dc0ab6d7
+		summarizeBy: none
+		sourceColumn: growth_rate_pct
+
+	partition 'Pharma production' = m
+		mode: import
+		source = ServingFile("india_pharma_production")

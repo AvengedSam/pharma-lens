@@ -1,0 +1,113 @@
+table 'India essential medicines'
+	lineageTag: 0c4741b4-90a7-5089-9597-9b85e1121e9b
+
+	/// Formulations of the drug on India's National List of Essential Medicines 2022.
+	measure 'India essential medicine formulations' = COUNTROWS ( 'India essential medicines' )
+		formatString: #,0
+		lineageTag: 252b3e5c-9079-50e7-917e-e7a679fe9ed3
+
+	measure 'India status for this drug' =
+			VAR Listed = [India essential medicine formulations]
+			VAR Priced = [India ceiling price formulations]
+			RETURN
+			    IF (
+			        HASONEVALUE ( 'Drug'[drug_key] ),
+			        IF (
+			            Listed > 0,
+			            "On India's essential medicines list (" & Listed & IF ( Listed = 1, " formulation)", " formulations)" ),
+			            "Not on India's essential medicines list"
+			        )
+			            & SWITCH (
+			                TRUE (),
+			                Priced > 1, ". NPPA sets a ceiling price for " & Priced & " formulations.",
+			                Priced = 1, ". NPPA sets a ceiling price for 1 formulation.",
+			                ". No NPPA ceiling price."
+			            )
+			    )
+		lineageTag: be3d905a-5703-50df-a0ad-d915092ce92a
+
+	column 'drug_key'
+		dataType: string
+		isHidden
+		lineageTag: 30deff2c-3f4c-527a-b8c7-d9f53044aefd
+		summarizeBy: none
+		sourceColumn: drug_key
+
+	column 'Medicine'
+		dataType: string
+		lineageTag: 10a0aa0d-f48f-5738-b700-cb784a2d9917
+		summarizeBy: none
+		sourceColumn: medicine
+
+	column 'Dosage form and strength'
+		dataType: string
+		lineageTag: f6611e99-41e7-5a0a-bb6a-7d7202095ac3
+		summarizeBy: none
+		sourceColumn: dosage_form_strength
+
+	column 'Section number'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 4bdf7c5b-10b7-5f1f-a103-2a2c5a523bf5
+		summarizeBy: none
+		sourceColumn: section_number
+
+	column 'Section'
+		dataType: string
+		lineageTag: 5c430a29-5608-5332-a859-587d78b461d5
+		summarizeBy: none
+		sourceColumn: section_name
+
+	column 'Subsection'
+		dataType: string
+		isHidden
+		lineageTag: d0511643-9b79-5f07-b293-e9870f9e9044
+		summarizeBy: none
+		sourceColumn: subsection_name
+
+	column 'Level of care'
+		dataType: string
+		lineageTag: 3118392b-2d77-5141-a1fa-847b536f4b11
+		summarizeBy: none
+		sourceColumn: level_of_care
+
+	column 'Primary care'
+		dataType: boolean
+		isHidden
+		lineageTag: bea22793-a130-54a9-9801-53868ade5803
+		summarizeBy: none
+		sourceColumn: is_primary_care
+
+	column 'Secondary care'
+		dataType: boolean
+		isHidden
+		lineageTag: b6845fa4-73fc-5bf8-806c-2a2f9999b7e8
+		summarizeBy: none
+		sourceColumn: is_secondary_care
+
+	column 'Tertiary care'
+		dataType: boolean
+		isHidden
+		lineageTag: 70c2dfe6-5aee-5567-9e2d-af0860907063
+		summarizeBy: none
+		sourceColumn: is_tertiary_care
+
+	column 'Edition'
+		dataType: string
+		isHidden
+		lineageTag: 38c54deb-df5e-5ea9-accf-0195ff7134c3
+		summarizeBy: none
+		sourceColumn: edition
+
+	column 'Notified on'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		isHidden
+		lineageTag: 1516c9d7-9f34-5426-b86a-91f885939b06
+		summarizeBy: none
+		sourceColumn: notified_on
+
+	partition 'India essential medicines' = m
+		mode: import
+		source = ServingFile("india_essential_medicines")
