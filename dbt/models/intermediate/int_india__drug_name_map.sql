@@ -35,21 +35,6 @@ local_answer as (
     group by 1
 ),
 
-rxnav_concepts as (
-    select candidate, rxcui, list_sort(list_distinct(list(try_cast(ingredient_rxcui as integer)))) as ingredients
-    from {{ ref('rxnav_name_search') }}
-    where nullif(ingredient_rxcui, '') is not null
-    group by 1, 2
-),
-
-rxnav_answer as (
-    -- only when every concept RxNav found for the name has the same ingredients
-    select candidate, any_value(ingredients) as ingredients
-    from rxnav_concepts
-    group by 1
-    having count(distinct ingredients) = 1
-),
-
 part_options as (
     select
         p.medicine, p.part_no, p.candidate_no, p.candidate,
@@ -57,7 +42,7 @@ part_options as (
         case when la.ingredients is not null then 'rxnorm_release' else 'rxnav_search' end as method
     from parts p
     left join local_answer la on la.candidate = p.candidate
-    left join rxnav_answer ra on ra.candidate = p.candidate
+    left join {{ ref('int_rxnav__name_answers') }} ra on ra.match_name = {{ normalise_name('p.candidate') }}
 ),
 
 part_resolved as (

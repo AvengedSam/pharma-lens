@@ -80,3 +80,40 @@ seeds:
         ingredient_rxcui: varchar
         ingredient_name: varchar
         looked_up_on: date
+
+  # Kept by hand.
+  - name: partd_supplies
+    description: >
+      Start of a Part D generic name (lower case) that marks a supply, not a drug: pen needles,
+      insulin syringes, insulin pump pods, alcohol pads. These rows get match_method 'supply'
+      and are left out of the drug match rate.
+    config:
+      column_types:
+        generic_name_prefix: varchar
+        item: varchar
+    columns:
+      - name: generic_name_prefix
+        data_tests: [unique, not_null]
+
+  - name: partd_name_fixes
+    description: >
+      CMS abbreviations in Part D generic names, spelled out before cut-off words are completed
+      (see int_partd__generic_parts). applies_to 'word' replaces that word wherever it appears
+      in a part; 'part' replaces a whole '/'-separated part, and a blank spelled_out marks the
+      part as not an active ingredient.
+    config:
+      column_types:
+        cms_text: varchar
+        spelled_out: varchar
+        applies_to: varchar
+        reason: varchar
+    columns:
+      - name: cms_text
+        data_tests: [unique, not_null]
+      - name: applies_to
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['word', 'part']
+      - name: reason
+        data_tests: [not_null]

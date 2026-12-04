@@ -48,7 +48,7 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: ['active_ingredient', 'drug_name_exact', 'drug_name_stripped', 'unmatched']
+                values: ['active_ingredient', 'active_ingredient_rxnav', 'drug_name_exact', 'drug_name_rxnav', 'drug_name_stripped', 'unmatched']
 
   - name: stg_partd__spending_by_drug
     columns:
@@ -82,7 +82,22 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: ['generic_name', 'brand_name', 'name_stripped', 'unmatched']
+                values: ['supply', 'generic_name', 'generic_name_rxnav', 'brand_name', 'brand_name_device', 'brand_name_rxnav', 'generic_name_expanded', 'name_stripped', 'unmatched']
+      - name: item_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['drug', 'supply']
+
+  - name: int_partd__generic_parts
+    columns:
+      - name: generic_name
+        data_tests: [not_null]
+      - name: resolved_by
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['local', 'rxnav', 'completed', 'dropped']
 
   - name: int_india__drug_name_map
     columns:

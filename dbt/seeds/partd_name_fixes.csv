@@ -1,0 +1,45 @@
+cms_text,spelled_out,applies_to,reason
+asa,aspirin,word,acetylsalicylic acid abbreviation
+caff,caffeine,word,CMS abbreviation
+df,disoproxil fumarate,word,tenofovir DF salt abbreviation
+hbr,hydrobromide,word,salt abbreviation
+hcthiazid,hydrochlorothiazide,word,CMS abbreviation
+hm,human,word,CMS abbreviation in insulin names
+hum,human,word,CMS abbreviation in insulin names
+insuln,insulin,word,CMS abbreviation
+kcl,potassium chloride,word,chemical formula
+nacl,sodium chloride,word,chemical formula
+nahco3,sodium bicarbonate,word,chemical formula
+nph,isophane,word,NPH insulin is insulin isophane
+peg3350,polyethylene glycol 3350,word,CMS abbreviation
+pot,potassium,word,CMS abbreviation
+sod,sodium,word,CMS abbreviation
+tdf,disoproxil fumarate,word,tenofovir DF salt abbreviation
+tenofovr,tenofovir,word,CMS abbreviation
+chlor,chloride,word,"CMS abbreviation; RxNav reads it as chlorine"
+mag,magnesium,word,CMS abbreviation
+immune globul g,immunoglobulin g,part,immune globulin G cut short
+immun glob g igg,immunoglobulin g,part,immune globulin G cut short
+immun glob g,immunoglobulin g,part,immune globulin G cut short
+imm glob g igg,immunoglobulin g,part,immune globulin G cut short
+immun globg igg,immunoglobulin g,part,immune globulin G cut short
+igg,immunoglobulin g,part,immune globulin G
+iga avg 46,,part,"IgA content note, not an ingredient"
+iga ov50,,part,"IgA content note, not an ingredient"
+iga 0 50,,part,"IgA content note, not an ingredient"
+gly,,part,"glycine, a stabiliser"
+gluc,,part,"glucose, a stabiliser"
+sorb,,part,"sorbitol, a stabiliser"
+malt,,part,"maltose, a stabiliser"
+pro,,part,"proline, a stabiliser"
+albumin,,part,"albumin, a stabiliser in interferon beta-1a (Rebif)"
+lispro,insulin lispro,part,second half of an insulin lispro mix
+insulin aspart niacinamide,insulin aspart,part,"niacinamide is an excipient in Fiasp"
+exenatide microspheres,exenatide,part,microspheres are the dose form
+risperidone microspheres,risperidone,part,microspheres are the dose form
+octreotide acetate mi spheres,octreotide acetate,part,microspheres are the dose form
+fenofibrate nanocrystallized,fenofibrate,part,nanocrystals are the dose form
+m progest acet,medroxyprogesterone acetate,part,CMS abbreviation
+m cryst,nitrofurantoin macrocrystals,part,nitrofurantoin macrocrystals cut short
+cyanocobalamin vitamin b 12,cyanocobalamin,part,bracketed vitamin name
+besifloxacin hydrochloride,besifloxacin,part,salt name not in the local file
