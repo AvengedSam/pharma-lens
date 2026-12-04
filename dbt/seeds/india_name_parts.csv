@@ -1,0 +1,543 @@
+medicine,part_no,candidate_no,candidate
+5-Fluorouracil,1,1,5-Fluorouracil
+5-amino salicylic Acid (Mesalazine/Mesalamine),1,1,5-amino salicylic Acid (Mesalazine/Mesalamine)
+5-amino salicylic Acid (Mesalazine/Mesalamine),1,2,5-amino salicylic Acid
+5-amino salicylic Acid (Mesalazine/Mesalamine),1,3,Mesalazine/Mesalamine
+5-amino salicylic Acid (Mesalazine/Mesalamine),1,4,Mesalazine
+5-amino salicylic Acid (Mesalazine/Mesalamine),1,5,Mesalamine
+5-aminosalicylic Acid,1,1,5-aminosalicylic Acid
+5-aminosalicylic acid (Mesalazine/ Mesalaine),1,1,5-aminosalicylic acid (Mesalazine/ Mesalamine)
+5-aminosalicylic acid (Mesalazine/ Mesalaine),1,2,5-aminosalicylic acid
+5-aminosalicylic acid (Mesalazine/ Mesalaine),1,3,Mesalazine/ Mesalamine
+5-aminosalicylic acid (Mesalazine/ Mesalaine),1,4,Mesalazine
+5-aminosalicylic acid (Mesalazine/ Mesalaine),1,5,Mesalamine
+6-Mercaptopurine,1,1,6-Mercaptopurine
+Abacavir,1,1,Abacavir
+Abacavir (A) + Lamivudine (B),1,1,Abacavir
+Abacavir (A) + Lamivudine (B),2,1,Lamivudine
+Abacavir (A) +Lamivudine(B),1,1,Abacavir
+Abacavir (A) +Lamivudine(B),2,1,Lamivudine
+Acetazolamide,1,1,Acetazolamide
+Acetylsalicylic acid,1,1,Acetylsalicylic acid
+Actinomycin D,1,1,Actinomycin D
+Activated Charcoal,1,1,Activated Charcoal
+Acyclovir,1,1,Acyclovir
+Adenosine,1,1,Adenosine
+Adrenaline,1,1,Adrenaline
+Albendazole,1,1,Albendazole
+All-trans retinoic acid,1,1,All-trans retinoic acid
+Allopurinol,1,1,Allopurinol
+Alprostadil,1,1,Alprostadil
+Amikacin,1,1,Amikacin
+Amiodarone,1,1,Amiodarone
+Amitriptyline,1,1,Amitriptyline
+Amlodipine,1,1,Amlodipine
+Amoxicillin,1,1,Amoxicillin
+Amoxicillin (A) + Clavulanic acid (B),1,1,Amoxicillin
+Amoxicillin (A) + Clavulanic acid (B),2,1,Clavulanic acid
+Amoxicillin (A) +Clavulanic acid (B),1,1,Amoxicillin
+Amoxicillin (A) +Clavulanic acid (B),2,1,Clavulanic acid
+Amphotericin B,1,1,Amphotericin B
+Amphotericin B Lipid,1,1,Amphotericin B Lipid
+Amphotericin B Liposomal,1,1,Amphotericin B Liposomal
+Ampicillin,1,1,Ampicillin
+Anti- tetanus immunoglobulin,1,1,Anti-tetanus immunoglobulin
+Anti-D immunoglobulin,1,1,Anti-D immunoglobulin
+Anti-rabies immunoglobulin,1,1,Anti-rabies immunoglobulin
+Anti-tetanus immunoglobulin,1,1,Anti-tetanus immunoglobulin
+Arsenic Trioxide,1,1,Arsenic Trioxide
+Arsenic trioxide,1,1,Arsenic trioxide
+Artemether (A) + Lumefantrine (B),1,1,Artemether
+Artemether (A) + Lumefantrine (B),2,1,Lumefantrine
+Artemether (A) + Lumefantrine(B),1,1,Artemether
+Artemether (A) + Lumefantrine(B),2,1,Lumefantrine
+Artemether (A) +Lumefantrine(B),1,1,Artemether
+Artemether (A) +Lumefantrine(B),2,1,Lumefantrine
+Artesunate,1,1,Artesunate
+Artesunate (A) + Sulphadoxine - Pyrimethamine (B),1,1,Artesunate
+Artesunate (A) + Sulphadoxine - Pyrimethamine (B),2,1,Sulphadoxine
+Artesunate (A) + Sulphadoxine - Pyrimethamine (B),2,2,sulfadoxine
+Artesunate (A) + Sulphadoxine - Pyrimethamine (B),3,1,Pyrimethamine
+Ascorbic acid (Vitamin C),1,1,Ascorbic acid (Vitamin C)
+Ascorbic acid (Vitamin C),1,2,Ascorbic acid
+Ascorbic acid (Vitamin C),1,3,Vitamin C
+Ascorbic acid (VitaminC),1,1,Ascorbic acid (VitaminC)
+Ascorbic acid (VitaminC),1,2,Ascorbic acid
+Ascorbic acid (VitaminC),1,3,VitaminC
+Atazanavir (A) + Ritonavir (B),1,1,Atazanavir
+Atazanavir (A) + Ritonavir (B),2,1,Ritonavir
+Atazanavir (A) +Ritonavir(B),1,1,Atazanavir
+Atazanavir (A) +Ritonavir(B),2,1,Ritonavir
+Atorvastatin,1,1,Atorvastatin
+Atracurium,1,1,Atracurium
+Atropine,1,1,Atropine
+Azathioprine,1,1,Azathioprine
+Azithromycin,1,1,Azithromycin
+BCG vaccine,1,1,BCG vaccine
+Baclofen,1,1,Baclofen
+Barium sulphate,1,1,Barium sulphate
+Barium sulphate,1,2,Barium sulfate
+Bedaquiline,1,1,Bedaquiline
+Bendamustine hydrochloride,1,1,Bendamustine hydrochloride
+Benzathine benzylpenicillin,1,1,Benzathine benzylpenicillin
+Benzoyl peroxide,1,1,Benzoyl peroxide
+Benzylpenicillin,1,1,Benzylpenicillin
+Betamethasone,1,1,Betamethasone
+Betamethasone valerate,1,1,Betamethasone valerate
+Bicalutamide,1,1,Bicalutamide
+Bisacodyl,1,1,Bisacodyl
+Bleomycin,1,1,Bleomycin
+Bortezomib,1,1,Bortezomib
+Budesonide,1,1,Budesonide
+Budesonide (A) + Formoterol (B),1,1,Budesonide
+Budesonide (A) + Formoterol (B),2,1,Formoterol
+Budesonide (A)+ Formoterol (B),1,1,Budesonide
+Budesonide (A)+ Formoterol (B),2,1,Formoterol
+Bupivacaine,1,1,Bupivacaine
+Buprenorphine,1,1,Buprenorphine
+Buprenorphine (A) + Naloxone (B),1,1,Buprenorphine
+Buprenorphine (A) + Naloxone (B),2,1,Naloxone
+Buprenorphine (A) +Naloxone (B),1,1,Buprenorphine
+Buprenorphine (A) +Naloxone (B),2,1,Naloxone
+Caffeine,1,1,Caffeine
+Calamine,1,1,Calamine
+Calcium carbonate,1,1,Calcium carbonate
+Calcium folinate,1,1,Calcium folinate
+Calcium gluconate,1,1,Calcium gluconate
+Capecitabine,1,1,Capecitabine
+Carbamazepine,1,1,Carbamazepine
+Carbimazole,1,1,Carbimazole
+Carboplatin,1,1,Carboplatin
+Carboxymethyl cellulose,1,1,Carboxymethyl cellulose
+Cefadroxil,1,1,Cefadroxil
+Cefazolin,1,1,Cefazolin
+Cefixime,1,1,Cefixime
+Cefotaxime,1,1,Cefotaxime
+Ceftazidime,1,1,Ceftazidime
+Ceftriaxone,1,1,Ceftriaxone
+Cefuroxime,1,1,Cefuroxime
+Cetirizine,1,1,Cetirizine
+Chlorambucil,1,1,Chlorambucil
+Chlorhexidine,1,1,Chlorhexidine
+Chloroquine,1,1,Chloroquine
+Cholecalciferol,1,1,Cholecalciferol
+Ciprofloxacin,1,1,Ciprofloxacin
+Cisplatin,1,1,Cisplatin
+Clarithromycin,1,1,Clarithromycin
+Clindamycin,1,1,Clindamycin
+Clobazam,1,1,Clobazam
+Clofazimine,1,1,Clofazimine
+Clomiphene citrate,1,1,Clomiphene citrate
+Clomiphenecitrate,1,1,Clomiphene citrate
+Clomipramine,1,1,Clomipramine
+Clonazepam,1,1,Clonazepam
+Clopidogrel,1,1,Clopidogrel
+Clotrimazole,1,1,Clotrimazole
+Cloxacillin,1,1,Cloxacillin
+Clozapine,1,1,Clozapine
+Co-trimoxazole [Sulphamethoxazole (A) + Trimethoprim (B)],1,1,Sulphamethoxazole
+Co-trimoxazole [Sulphamethoxazole (A) + Trimethoprim (B)],1,2,sulfamethoxazole
+Co-trimoxazole [Sulphamethoxazole (A) + Trimethoprim (B)],2,1,Trimethoprim
+Co-trimoxazole [Sulphamethoxazole (A) +Trimethoprim(B)],1,1,Sulphamethoxazole
+Co-trimoxazole [Sulphamethoxazole (A) +Trimethoprim(B)],1,2,sulfamethoxazole
+Co-trimoxazole [Sulphamethoxazole (A) +Trimethoprim(B)],2,1,Trimethoprim
+Co-trimoxazole [Sulphamethoxazole (A)+Trimethoprim (B)],1,1,Sulphamethoxazole
+Co-trimoxazole [Sulphamethoxazole (A)+Trimethoprim (B)],1,2,sulfamethoxazole
+Co-trimoxazole [Sulphamethoxazole (A)+Trimethoprim (B)],2,1,Trimethoprim
+Co-trimoxazole [Sulphamethoxazole(A) +Trimethoprim(B)],1,1,Sulphamethoxazole
+Co-trimoxazole [Sulphamethoxazole(A) +Trimethoprim(B)],1,2,sulfamethoxazole
+Co-trimoxazole [Sulphamethoxazole(A) +Trimethoprim(B)],2,1,Trimethoprim
+Coagulation factor IX,1,1,Coagulation factor IX
+Coagulation factor VIII,1,1,Coagulation factor VIII
+Coal tar (A) + Salicylic Acid (B),1,1,Coal tar
+Coal tar (A) + Salicylic Acid (B),2,1,Salicylic Acid
+Colchicine,1,1,Colchicine
+Condom,1,1,Condom
+Cryoprecipitate,1,1,Cryoprecipitate
+Cyclophosphamide,1,1,Cyclophosphamide
+Cycloserine,1,1,Cycloserine
+Cyclosporine,1,1,Cyclosporine
+Cytosine arabinoside,1,1,Cytosine arabinoside
+D- Penicillamine,1,1,D-Penicillamine
+D-Penicillamine,1,1,D-Penicillamine
+DPT vaccine,1,1,DPT vaccine
+DPT+ Hib+ Hep B Vaccine,1,1,DPT
+DPT+ Hib+ Hep B Vaccine,2,1,Hib
+DPT+ Hib+ Hep B Vaccine,3,1,Hep B Vaccine
+DPT+ Hib+ Hep B vaccine,1,1,DPT
+DPT+ Hib+ Hep B vaccine,2,1,Hib
+DPT+ Hib+ Hep B vaccine,3,1,Hep B vaccine
+Dabigatran,1,1,Dabigatran
+Dacarbazine,1,1,Dacarbazine
+Daclatasvir,1,1,Daclatasvir
+Dapsone,1,1,Dapsone
+Darunavir,1,1,Darunavir
+Darunavir (A) + Ritonavir (B),1,1,Darunavir
+Darunavir (A) + Ritonavir (B),2,1,Ritonavir
+Darunavir (A) +Ritonavir (B),1,1,Darunavir
+Darunavir (A) +Ritonavir (B),2,1,Ritonavir
+Daunorubicin,1,1,Daunorubicin
+Delamanid,1,1,Delamanid
+Desferrioxamine,1,1,Desferrioxamine
+Dexamethasone,1,1,Dexamethasone
+Dextran-40,1,1,Dextran-40
+Diazepam,1,1,Diazepam
+Diclofenac,1,1,Diclofenac
+Dicyclomine,1,1,Dicyclomine
+Diethylcarbamazine (DEC),1,1,Diethylcarbamazine (DEC)
+Diethylcarbamazine (DEC),1,2,Diethylcarbamazine
+Digoxin,1,1,Digoxin
+Diltiazem,1,1,Diltiazem
+Dinoprostone,1,1,Dinoprostone
+Diphtheria antitoxin,1,1,Diphtheria antitoxin
+Disposable Pen containing Insulin Glargine,1,1,Disposable Pen containing Insulin Glargine
+Dobutamine,1,1,Dobutamine
+Docetaxel,1,1,Docetaxel
+Dolutegravir,1,1,Dolutegravir
+Domperidone,1,1,Domperidone
+Donepezil,1,1,Donepezil
+Dopamine,1,1,Dopamine
+Doxorubicin,1,1,Doxorubicin
+Doxycycline,1,1,Doxycycline
+Efavirenz,1,1,Efavirenz
+Enalapril,1,1,Enalapril
+Enoxaparin,1,1,Enoxaparin
+Entecavir,1,1,Entecavir
+Erythropoietin,1,1,Erythropoietin
+Escitalopram,1,1,Escitalopram
+Esmolol,1,1,Esmolol
+Ethambutol,1,1,Ethambutol
+Ethinylestradiol (A)+ Levonorgestrel (B),1,1,Ethinylestradiol
+Ethinylestradiol (A)+ Levonorgestrel (B),2,1,Levonorgestrel
+Ethionamide,1,1,Ethionamide
+Ethyl alcohol (Denatured),1,1,Ethyl alcohol (Denatured)
+Ethyl alcohol (Denatured),1,2,Ethyl alcohol
+Ethyl alcohol (Denatured),1,3,Denatured
+Etoposide,1,1,Etoposide
+Fentanyl,1,1,Fentanyl
+Ferrous Salt (A)+ Folic acid (B),1,1,Ferrous Salt
+Ferrous Salt (A)+ Folic acid (B),2,1,Folic acid
+Ferrous salts (a) Iron Dextran (b) Iron sorbitol citrate complex,1,1,Ferrous salts Iron Dextran Iron sorbitol citrate complex
+Filgrastim,1,1,Filgrastim
+Fluconazole,1,1,Fluconazole
+Fludrocortisone,1,1,Fludrocortisone
+Flunarizine,1,1,Flunarizine
+Fluorescein,1,1,Fluorescein
+Fluoxetine,1,1,Fluoxetine
+Fluphenazine,1,1,Fluphenazine
+Folic Acid,1,1,Folic Acid
+Framycetin,1,1,Framycetin
+Fresh frozen plasma,1,1,Fresh frozen plasma
+Furosemide,1,1,Furosemide
+Fusidic acid,1,1,Fusidic acid
+Gadobenate dimeglumine,1,1,Gadobenate dimeglumine
+Gefitinib,1,1,Gefitinib
+Gemcitabine,1,1,Gemcitabine
+Gentamicin,1,1,Gentamicin
+Glimepiride,1,1,Glimepiride
+Glucose,1,1,Glucose
+Glucose(A) + Sodium chloride (B),1,1,Glucose
+Glucose(A) + Sodium chloride (B),2,1,Sodium chloride
+Glutaraldehyde,1,1,Glutaraldehyde
+Glycerin/glycerol (as mentioned in IP),1,1,Glycerin/glycerol (as mentioned in IP)
+Glycerin/glycerol (as mentioned in IP),1,2,Glycerin/glycerol
+Glycerin/glycerol (as mentioned in IP),1,3,as mentioned in IP
+Glycerin/glycerol (as mentioned in IP),1,4,Glycerin
+Glycerin/glycerol (as mentioned in IP),1,5,glycerol
+Glyceryl trinitrate,1,1,Glyceryl trinitrate
+Glycopyrrolate,1,1,Glycopyrrolate
+Griseofulvin,1,1,Griseofulvin
+Haemodialysis fluid,1,1,Haemodialysis fluid
+Haloperidol,1,1,Haloperidol
+Halothane,1,1,Halothane
+Heparin,1,1,Heparin
+Hepatitis B immunoglobulin,1,1,Hepatitis B immunoglobulin
+Hepatitis B vaccine,1,1,Hepatitis B vaccine
+Homatropine,1,1,Homatropine
+Hormone Releasing IUD,1,1,Hormone Releasing IUD
+Hormone releasing IUD,1,1,Hormone releasing IUD
+Human chorionic gonado tropin,1,1,Human chorionic gonadotropin
+Human chorionic gonadotropin,1,1,Human chorionic gonadotropin
+Human normal immunoglobulin,1,1,Human normal immunoglobulin
+Hydrochlorothiazide,1,1,Hydrochlorothiazide
+Hydrocortisone,1,1,Hydrocortisone
+Hydrogen peroxide,1,1,Hydrogen peroxide
+Hydroxocobalamin,1,1,Hydroxocobalamin
+Hydroxy propylmethyl cellulose,1,1,Hydroxypropyl methylcellulose
+Hydroxychloroquine,1,1,Hydroxychloroquine
+Hydroxypropyl methylcellulose,1,1,Hydroxypropyl methylcellulose
+Hydroxyurea,1,1,Hydroxyurea
+Hyoscine butyl bromide,1,1,Hyoscine butylbromide
+Hyoscine butylbromide,1,1,Hyoscine butylbromide
+IUD containing Copper,1,1,IUD containing Copper
+Ibuprofen,1,1,Ibuprofen
+Ifosfamide,1,1,Ifosfamide
+Imatinib,1,1,Imatinib
+Insulin (Soluble),1,1,Insulin (Soluble)
+Insulin (Soluble),1,2,Insulin
+Insulin (Soluble),1,3,Soluble
+Insulin Glargine,1,1,Insulin Glargine
+Insulin Intermediate Acting (NPH),1,1,Insulin Intermediate Acting (NPH)
+Insulin Intermediate Acting (NPH),1,2,Insulin Intermediate Acting
+Insulin Premix Injection 30:70 (Regular : NPH),1,1,Insulin Premix Injection 30:70 (Regular : NPH)
+Insulin Premix Injection 30:70 (Regular : NPH),1,2,Insulin Premix Injection 30:70
+Insulin Premix Injection 30:70 (Regular : NPH),1,3,Regular : NPH
+Iohexol,1,1,Iohexol
+Ipratropium,1,1,Ipratropium
+Irinotecan HCl trihydrate,1,1,Irinotecan HCl trihydrate
+Irinotecan HCltrihydrate,1,1,Irinotecan HCl trihydrate
+Iron sucrose,1,1,Iron sucrose
+Isoflurane,1,1,Isoflurane
+Isoniazid,1,1,Isoniazid
+Isosorbide dinitrate,1,1,Isosorbide dinitrate
+Ispaghula,1,1,Ispaghula
+Itraconazole,1,1,Itraconazole
+Ivermectin,1,1,Ivermectin
+Japanese encephalitis vaccine,1,1,Japanese encephalitis vaccine
+Ketamine,1,1,Ketamine
+L-Asparaginase,1,1,L-Asparaginase
+Labetalol,1,1,Labetalol
+Lactulose,1,1,Lactulose
+Lamivudine,1,1,Lamivudine
+Latanoprost,1,1,Latanoprost
+Lenalidomide,1,1,Lenalidomide
+Letrozole,1,1,Letrozole
+Leuprolide acetate,1,1,Leuprolide acetate
+Levetiracetam,1,1,Levetiracetam
+Levodopa (A) + Carbidopa (B),1,1,Levodopa
+Levodopa (A) + Carbidopa (B),2,1,Carbidopa
+Levodopa (A) +Carbidopa(B),1,1,Levodopa
+Levodopa (A) +Carbidopa(B),2,1,Carbidopa
+Levofloxacin,1,1,Levofloxacin
+Levonorgestrel,1,1,Levonorgestrel
+Levothyroxine,1,1,Levothyroxine
+Lignocaine,1,1,Lignocaine
+Lignocaine (A) + Adrenaline (B),1,1,Lignocaine
+Lignocaine (A) + Adrenaline (B),2,1,Adrenaline
+Lignocaine (A) +Adrenaline(B),1,1,Lignocaine
+Lignocaine (A) +Adrenaline(B),2,1,Adrenaline
+Linezolid,1,1,Linezolid
+Lithium,1,1,Lithium
+Loperamide,1,1,Loperamide
+Lopinavir (A) + Ritonavir (B),1,1,Lopinavir
+Lopinavir (A) + Ritonavir (B),2,1,Ritonavir
+Lopinavir (A) + Ritonavir(B),1,1,Lopinavir
+Lopinavir (A) + Ritonavir(B),2,1,Ritonavir
+Lorazepam,1,1,Lorazepam
+Magnesium sulphate,1,1,Magnesium sulphate
+Magnesium sulphate,1,2,Magnesium sulfate
+Mannitol,1,1,Mannitol
+Measles Rubella vaccine,1,1,Measles Rubella vaccine
+Measles vaccine,1,1,Measles vaccine
+Mebendazole,1,1,Mebendazole
+Medroxyprogesterone acetate,1,1,Medroxyprogesterone acetate
+Mefenamic acid,1,1,Mefenamic acid
+Mefloquine,1,1,Mefloquine
+Meglumine diatrizoate,1,1,Meglumine diatrizoate
+Melphalan,1,1,Melphalan
+Meropenem,1,1,Meropenem
+Mesna,1,1,Mesna
+Metformin,1,1,Metformin
+Methotrexate,1,1,Methotrexate
+Methylergometrine,1,1,Methylergometrine
+Methylprednisolone,1,1,Methylprednisolone
+Methylrosanilinium chloride (Gentian Violet),1,1,Methylrosanilinium chloride (Gentian Violet)
+Methylrosanilinium chloride (Gentian Violet),1,2,Methylrosanilinium chloride
+Methylrosanilinium chloride (Gentian Violet),1,3,Gentian Violet
+Methylthioninium chloride (Methylene blue),1,1,Methylthioninium chloride (Methylene blue)
+Methylthioninium chloride (Methylene blue),1,2,Methylthioninium chloride
+Methylthioninium chloride (Methylene blue),1,3,Methylene blue
+Metoclopramide,1,1,Metoclopramide
+Metoprolol,1,1,Metoprolol
+Metronidazole,1,1,Metronidazole
+Midazolam,1,1,Midazolam
+Mifepristone,1,1,Mifepristone
+Miltefosine,1,1,Miltefosine
+Misoprostol,1,1,Misoprostol
+Montelukast,1,1,Montelukast
+Morphine,1,1,Morphine
+Moxifloxacin,1,1,Moxifloxacin
+Mupirocin,1,1,Mupirocin
+Mycophenolate mofetil,1,1,Mycophenolate mofetil
+N-acetylcysteine,1,1,N-acetylcysteine
+Naloxone,1,1,Naloxone
+Natamycin,1,1,Natamycin
+Neostigmine,1,1,Neostigmine
+Nevirapine,1,1,Nevirapine
+Nicotine (for nicotine replacement therapy),1,1,Nicotine (for nicotine replacement therapy)
+Nicotine (for nicotine replacement therapy),1,2,Nicotine
+Nicotine (for nicotine replacement therapy),1,3,for nicotine replacement therapy
+Nifedipine,1,1,Nifedipine
+Nitrofurantoin,1,1,Nitrofurantoin
+Nitrous oxide,1,1,Nitrous oxide
+Noradrenaline,1,1,Noradrenaline
+Norethisterone,1,1,Norethisterone
+Nystatin,1,1,Nystatin
+Omeprazole,1,1,Omeprazole
+Ondansetron,1,1,Ondansetron
+Oral Rehydration Salts,1,1,Oral Rehydration Salts
+Oral poliomyelitis vaccine,1,1,Oral poliomyelitis vaccine
+Oral rehydration salts,1,1,Oral rehydration salts
+Ormeloxifene (Centchroman),1,1,Ormeloxifene (Centchroman)
+Ormeloxifene (Centchroman),1,2,Ormeloxifene
+Ormeloxifene (Centchroman),1,3,Centchroman
+Oxaliplatin,1,1,Oxaliplatin
+Oxygen,1,1,Oxygen
+Oxygen (in cylinder),1,1,Oxygen (in cylinder)
+Oxygen (in cylinder),1,2,Oxygen
+Oxygen (in cylinder),1,3,in cylinder
+Oxygen – Liquid Medical Oxygen,1,1,Oxygen – Liquid Medical Oxygen
+Oxygen – Liquid Medical Oxygen,1,2,Oxygen
+Oxygen – Liquid Medical Oxygen,1,3,Liquid Medical Oxygen
+Oxytocin,1,1,Oxytocin
+Paclitaxel,1,1,Paclitaxel
+Pantoprazole,1,1,Pantoprazole
+Para- aminosalicylic acid,1,1,Para-aminosalicylic acid
+Paracetamol,1,1,Paracetamol
+Paromomycin,1,1,Paromomycin
+Peritoneal dialysis solution,1,1,Peritoneal dialysis solution
+Permethrin,1,1,Permethrin
+Pheniramine,1,1,Pheniramine
+Phenobarbitone,1,1,Phenobarbitone
+Phenoxymethyl penicillin,1,1,Phenoxymethyl penicillin
+Phenylephrine,1,1,Phenylephrine
+Phenytoin,1,1,Phenytoin
+Phytomenadione (Vitamin K ) 1,1,1,Phytomenadione (Vitamin K1)
+Phytomenadione (Vitamin K ) 1,1,2,Phytomenadione
+Phytomenadione (Vitamin K ) 1,1,3,Vitamin K1
+Phytomenadione (Vitamin K1),1,1,Phytomenadione (Vitamin K1)
+Phytomenadione (Vitamin K1),1,2,Phytomenadione
+Phytomenadione (Vitamin K1),1,3,Vitamin K1
+Pilocarpine,1,1,Pilocarpine
+Piperacillin (A) + Tazobactam (B),1,1,Piperacillin
+Piperacillin (A) + Tazobactam (B),2,1,Tazobactam
+Piperacillin (A) +Tazobactam(B),1,1,Piperacillin
+Piperacillin (A) +Tazobactam(B),2,1,Tazobactam
+Platelet rich plasma/ Platelet concentrates,1,1,Platelet rich plasma/ Platelet concentrates
+Platelet rich plasma/ Platelet concentrates,1,2,Platelet rich plasma
+Platelet rich plasma/ Platelet concentrates,1,3,Platelet concentrates
+Podophyllin resin,1,1,Podophyllin resin
+Potassium chloride,1,1,Potassium chloride
+Potassium permanganate,1,1,Potassium permanganate
+Povidone iodine,1,1,Povidone iodine
+Pralidoxime chloride (2- PAM),1,1,Pralidoxime chloride (2-PAM)
+Pralidoxime chloride (2- PAM),1,2,Pralidoxime chloride
+Praziquantel,1,1,Praziquantel
+Prednisolone,1,1,Prednisolone
+Premix Insulin 30:70 Injection (Regular:NPH),1,1,Premix Insulin 30:70 Injection (Regular:NPH)
+Premix Insulin 30:70 Injection (Regular:NPH),1,2,Premix Insulin 30:70 Injection
+Premix Insulin 30:70 Injection (Regular:NPH),1,3,Regular:NPH
+Primaquine,1,1,Primaquine
+Procaine Benzylpenicillin,1,1,Procaine Benzylpenicillin
+Proparacaine,1,1,Proparacaine
+Propofol,1,1,Propofol
+Propranolol,1,1,Propranolol
+Protamine Sulphate,1,1,Protamine Sulphate
+Protamine Sulphate,1,2,Protamine sulfate
+Pyrazinamide,1,1,Pyrazinamide
+Pyridoxine,1,1,Pyridoxine
+Quinine,1,1,Quinine
+Rabies vaccine,1,1,Rabies vaccine
+Raltegravir,1,1,Raltegravir
+Ramipril,1,1,Ramipril
+Red blood cells/ Packed RBCs,1,1,Red blood cells/ Packed RBCs
+Red blood cells/ Packed RBCs,1,2,Red blood cells
+Red blood cells/ Packed RBCs,1,3,Packed RBCs
+Ribavirin,1,1,Ribavirin
+Riboflavin,1,1,Riboflavin
+Rifampicin,1,1,Rifampicin
+Ringer lactate,1,1,Ringer lactate
+Risperidone,1,1,Risperidone
+Ritonavir,1,1,Ritonavir
+Rituximab,1,1,Rituximab
+Rota virus vaccine,1,1,Rotavirus vaccine
+Rotavirus vaccine,1,1,Rotavirus vaccine
+Salbutamol,1,1,Salbutamol
+Salicylic acid,1,1,Salicylic acid
+Salicylicacid,1,1,Salicylic acid
+Sevoflurane,1,1,Sevoflurane
+Silver sulphadiazine,1,1,Silver sulphadiazine
+Silver sulphadiazine,1,2,Silver sulfadiazine
+Snake Venom Antiserum,1,1,Snake Venom Antiserum
+Snake venom antiserum,1,1,Snake venom antiserum
+Sodium Valproate,1,1,Sodium Valproate
+Sodium bicarbonate,1,1,Sodium bicarbonate
+Sodium chloride,1,1,Sodium chloride
+Sodium nitrite,1,1,Sodium nitrite
+Sodium nitroprusside,1,1,Sodium nitroprusside
+Sodium thiosulphate,1,1,Sodium thiosulphate
+Sodium thiosulphate,1,2,Sodium thiosulfate
+Sodium valproate,1,1,Sodium valproate
+Sofosbuvir,1,1,Sofosbuvir
+Somatostatin,1,1,Somatostatin
+Spironolactone,1,1,Spironolactone
+Streptokinase,1,1,Streptokinase
+Streptomycin,1,1,Streptomycin
+Succinylcholine,1,1,Succinylcholine
+Sulfasalazine,1,1,Sulfasalazine
+Sumatriptan,1,1,Sumatriptan
+Surfactant,1,1,Surfactant
+Tacrolimus,1,1,Tacrolimus
+Tamoxifen,1,1,Tamoxifen
+Telmisartan,1,1,Telmisartan
+Temozolomide,1,1,Temozolomide
+Tenecteplase,1,1,Tenecteplase
+Teneligliptin,1,1,Teneligliptin
+Tenofovir Alafenamide Fumarate (TAF),1,1,Tenofovir Alafenamide Fumarate (TAF)
+Tenofovir Alafenamide Fumarate (TAF),1,2,Tenofovir Alafenamide Fumarate
+Tenofovir Disproxil Fumarate (A) + Lamivudine (B),1,1,Tenofovir Disoproxil Fumarate
+Tenofovir Disproxil Fumarate (A) + Lamivudine (B),2,1,Lamivudine
+Tenofovir Disproxil Fumarate (A) + Lamivudine (B) + Dolutegravir (C),1,1,Tenofovir Disoproxil Fumarate
+Tenofovir Disproxil Fumarate (A) + Lamivudine (B) + Dolutegravir (C),2,1,Lamivudine
+Tenofovir Disproxil Fumarate (A) + Lamivudine (B) + Dolutegravir (C),3,1,Dolutegravir
+Tenofovir Disproxil Fumarate (A) + Lamivudine (B) + Efavirenz (C),1,1,Tenofovir Disoproxil Fumarate
+Tenofovir Disproxil Fumarate (A) + Lamivudine (B) + Efavirenz (C),2,1,Lamivudine
+Tenofovir Disproxil Fumarate (A) + Lamivudine (B) + Efavirenz (C),3,1,Efavirenz
+Tenofovir Disproxil Fumarate (A) +Lamivudine (B)+ Efavirenz(C),1,1,Tenofovir Disoproxil Fumarate
+Tenofovir Disproxil Fumarate (A) +Lamivudine (B)+ Efavirenz(C),2,1,Lamivudine
+Tenofovir Disproxil Fumarate (A) +Lamivudine (B)+ Efavirenz(C),3,1,Efavirenz
+Tenofovir Disproxil Fumarate (TDF),1,1,Tenofovir Disoproxil Fumarate (TDF)
+Tenofovir Disproxil Fumarate (TDF),1,2,Tenofovir Disoproxil Fumarate
+Tenofovir Disproxil Fumarate + Lamivudine + Dolutegravir,1,1,Tenofovir Disoproxil Fumarate
+Tenofovir Disproxil Fumarate + Lamivudine + Dolutegravir,2,1,Lamivudine
+Tenofovir Disproxil Fumarate + Lamivudine + Dolutegravir,3,1,Dolutegravir
+Terbinafine,1,1,Terbinafine
+Tetanus toxoid,1,1,Tetanus toxoid
+Thalidomide,1,1,Thalidomide
+Thiamine,1,1,Thiamine
+Thiopentone,1,1,Thiopentone
+Timolol,1,1,Timolol
+Tiotropium,1,1,Tiotropium
+Tramadol,1,1,Tramadol
+Tranexamic acid,1,1,Tranexamic acid
+Trastuzumab,1,1,Trastuzumab
+Trihexyphenidyl,1,1,Trihexyphenidyl
+Tropicamide,1,1,Tropicamide
+"Tuberculin, Purified Protein derivative",1,1,"Tuberculin, Purified Protein derivative"
+Valganciclovir,1,1,Valganciclovir
+Vancomycin,1,1,Vancomycin
+Vecuronium,1,1,Vecuronium
+Verapamil,1,1,Verapamil
+Vinblastine,1,1,Vinblastine
+Vincristine,1,1,Vincristine
+Vitamin A,1,1,Vitamin A
+Warfarin,1,1,Warfarin
+Water for Injection,1,1,Water for Injection
+Water for injection,1,1,Water for injection
+Whole blood,1,1,Whole blood
+Xylometazoline,1,1,Xylometazoline
+Zidovudine,1,1,Zidovudine
+Zidovudine (A) + Lamivudine (B),1,1,Zidovudine
+Zidovudine (A) + Lamivudine (B),2,1,Lamivudine
+Zidovudine (A) + Lamivudine (B) + Nevirapine (C),1,1,Zidovudine
+Zidovudine (A) + Lamivudine (B) + Nevirapine (C),2,1,Lamivudine
+Zidovudine (A) + Lamivudine (B) + Nevirapine (C),3,1,Nevirapine
+Zidovudine (A) +Lamivudine (B) +Nevirapine(C),1,1,Zidovudine
+Zidovudine (A) +Lamivudine (B) +Nevirapine(C),2,1,Lamivudine
+Zidovudine (A) +Lamivudine (B) +Nevirapine(C),3,1,Nevirapine
+Zidovudine (A) +Lamivudine(B),1,1,Zidovudine
+Zidovudine (A) +Lamivudine(B),2,1,Lamivudine
+Zinc Sulphate,1,1,Zinc Sulphate
+Zinc Sulphate,1,2,Zinc sulfate
+Zoledronic acid,1,1,Zoledronic acid
+Zolpidem,1,1,Zolpidem

@@ -5,7 +5,7 @@ import re
 import sys
 
 from .http import SourceBlocked
-from .sources import faers, medicaid, partd, rxnorm, rxnorm_history
+from .sources import faers, iip, janaushadhi_sales, medicaid, nlem, nppa, partd, rxnav_names, rxnorm, rxnorm_history
 
 
 def _years(text: str) -> list[int]:
@@ -33,6 +33,11 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--to", dest="end", type=_quarter, default=None)
     sources.add_parser("rxnorm")
     sources.add_parser("rxnav-history", help="look up NDCs the current RxNorm release lacks (cached)")
+    sources.add_parser("nlem", help="India's essential medicines list (PDF)")
+    sources.add_parser("nppa", help="India's ceiling prices (Gazette PDFs)")
+    sources.add_parser("janaushadhi-sales", help="Jan Aushadhi sales by state and year (PIB)")
+    sources.add_parser("iip", help="pharma production index, monthly (MoSPI API)")
+    sources.add_parser("rxnav-names", help="look up NLEM and NPPA medicine names in RxNorm (cached)")
     p = sources.add_parser("partd")
     p.add_argument("--list-only", action="store_true", help="show the files that would be downloaded")
     for sub in (m, f, sources.choices["rxnorm"], p):
@@ -50,6 +55,16 @@ def main(argv: list[str] | None = None) -> int:
             rxnorm.ingest(args.keep_raw)
         elif args.source == "rxnav-history":
             rxnorm_history.ingest()
+        elif args.source == "nlem":
+            nlem.ingest()
+        elif args.source == "nppa":
+            nppa.ingest()
+        elif args.source == "janaushadhi-sales":
+            janaushadhi_sales.ingest()
+        elif args.source == "iip":
+            iip.ingest()
+        elif args.source == "rxnav-names":
+            rxnav_names.ingest()
         elif args.source == "partd":
             if args.list_only:
                 for key, files in partd.discover().items():

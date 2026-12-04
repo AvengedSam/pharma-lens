@@ -84,9 +84,65 @@ models:
               arguments:
                 values: ['generic_name', 'brand_name', 'name_stripped', 'unmatched']
 
+  - name: int_india__drug_name_map
+    columns:
+      - name: medicine
+        data_tests: [unique, not_null]
+      - name: drug_key
+        data_tests: [not_null]
+      - name: match_method
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['rxnorm_release', 'rxnav_search', 'local_key']
+
   - name: int_drug__drugs
     columns:
       - name: drug_key
         data_tests: [unique, not_null]
       - name: drug_name
         data_tests: [not_null]
+      - name: key_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['rxnorm', 'local']
+
+  - name: stg_nlem__formulations
+    columns:
+      - name: section_no
+        data_tests: [not_null]
+      - name: medicine
+        data_tests: [not_null]
+      - name: level_of_care
+        data_tests: [not_null]
+      - name: section_name
+        data_tests: [not_null]
+
+  - name: stg_nppa__ceiling_prices
+    columns:
+      - name: medicine
+        data_tests: [not_null]
+      - name: unit
+        data_tests: [not_null]
+      - name: ceiling_price_inr
+        data_tests: [not_null]
+      - name: earlier_so_date
+        data_tests: [not_null]
+
+  - name: stg_janaushadhi__sales
+    columns:
+      - name: state
+        data_tests: [not_null]
+      - name: sales_crore_inr
+        data_tests: [not_null]
+
+  - name: stg_iip__pharma_monthly
+    columns:
+      - name: month
+        data_tests: [not_null]
+      - name: base_year
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['2011-12', '2022-23']

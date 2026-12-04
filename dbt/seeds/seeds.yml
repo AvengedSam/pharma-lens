@@ -39,3 +39,44 @@ seeds:
           - accepted_values:
               arguments:
                 values: [related, history]
+
+  # Written by `python -m pharma_lens ingest rxnav-names`, except india_name_corrections,
+  # which is kept by hand. See src/pharma_lens/sources/rxnav_names.py.
+  - name: india_name_corrections
+    description: Hand-kept fixes for typos and missing spaces in the NLEM and NPPA PDF text, each with its reason.
+    config:
+      column_types:
+        source_text: varchar
+        corrected_text: varchar
+        reason: varchar
+    columns:
+      - name: source_text
+        data_tests: [unique, not_null]
+      - name: reason
+        data_tests: [not_null]
+
+  - name: india_name_parts
+    description: >
+      Every NLEM and NPPA medicine name split into ingredient parts, with the spellings to try
+      for each part in order (as written, without the bracketed note, each bracketed or
+      slash-separated name, then the INN "sulf" spelling of British "sulph" names).
+    config:
+      column_types:
+        medicine: varchar
+        part_no: integer
+        candidate_no: integer
+        candidate: varchar
+
+  - name: rxnav_name_search
+    description: >
+      RxNav's answer for each candidate spelling: the RxCUIs with that exact name (after
+      RxNav's normalisation) in any vocabulary of the full RxNorm release, each with its
+      RxNorm ingredients. Blank ingredient: the concept is known only to another vocabulary.
+      Blank RxCUI: no concept has that name.
+    config:
+      column_types:
+        candidate: varchar
+        rxcui: varchar
+        ingredient_rxcui: varchar
+        ingredient_name: varchar
+        looked_up_on: date

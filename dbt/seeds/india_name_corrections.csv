@@ -1,0 +1,11 @@
+source_text,corrected_text,reason
+Disproxil,Disoproxil,spelling in the NLEM and NPPA PDFs; the INN is tenofovir disoproxil
+Mesalaine,Mesalamine,spelling in the NLEM PDF
+Clomiphenecitrate,Clomiphene citrate,no space in the NPPA PDF text
+Salicylicacid,Salicylic acid,no space in the PDF text
+HCltrihydrate,HCl trihydrate,no space in the NPPA PDF text
+Hydroxy propylmethyl cellulose,Hydroxypropyl methylcellulose,name wrapped across two lines in the NPPA PDF
+gonado tropin,gonadotropin,name wrapped across two lines in the NPPA PDF
+Rota virus,Rotavirus,space in the NPPA PDF
+Hyoscine butyl bromide,Hyoscine butylbromide,space in the NLEM PDF
+(Vitamin K ) 1,(Vitamin K1),"the subscript 1 in K1 sits lower on the page, so it is read after the bracket"

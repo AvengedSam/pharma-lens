@@ -49,6 +49,22 @@ sources:
         description: Medicare Part D Prescribers by Geography and Drug, one file per year (national and state rows).
         meta:
           external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/partd/geography_by_drug/*/part.parquet', hive_partitioning = false, union_by_name = true)"
+      - name: nlem
+        description: National List of Essential Medicines 2022, read from the Gazette PDF. One row per medicine and formulation.
+        meta:
+          external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/nlem/*/part.parquet', hive_partitioning = false, union_by_name = true)"
+      - name: nppa_ceiling_prices
+        description: NPPA ceiling price notifications, read from the Gazette PDFs. One row per formulation per notification.
+        meta:
+          external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/nppa/ceiling_prices/*/part.parquet', hive_partitioning = false, union_by_name = true)"
+      - name: janaushadhi_sales
+        description: Jan Aushadhi sales at MRP by state and financial year, from PIB releases of Parliament answers.
+        meta:
+          external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/janaushadhi_sales/*/part.parquet', hive_partitioning = false, union_by_name = true)"
+      - name: iip_pharma
+        description: Index of Industrial Production, pharmaceuticals line, monthly, both base years (MoSPI API).
+        meta:
+          external_location: "read_parquet('{{ env_var('PHARMA_LENS_DATA', '../data') }}/lake/iip/*/part.parquet', hive_partitioning = false, union_by_name = true)"
       - name: loads
         description: One line per landed file (source, period, URL, bytes, SHA-256, rows).
         meta:

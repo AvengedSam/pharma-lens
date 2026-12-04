@@ -28,6 +28,23 @@ partd_annual as (
     where s.is_overall
 ),
 
+india_names as (
+    select medicine, match_method, match_method <> 'local_key' as is_matched
+    from {{ ref('int_india__drug_name_map') }}
+),
+
+nlem as (
+    select f.*, n.is_matched, n.match_method
+    from {{ ref('stg_nlem__formulations') }} f
+    join india_names n using (medicine)
+),
+
+nppa as (
+    select p.*, n.is_matched, n.match_method
+    from {{ ref('stg_nppa__ceiling_prices') }} p
+    join india_names n using (medicine)
+),
+
 partd_state as (
     select g.*, p.drug_key is not null as is_matched
     from {{ ref('stg_partd__geography_by_drug') }} g
@@ -75,3 +92,14 @@ select 'partd', 'Drug cost USD, state rows (geography file)',
        sum(total_drug_cost_usd)::bigint,
        (sum(total_drug_cost_usd) filter (where is_matched))::bigint
 from partd_state
+union all
+select 'nlem', 'Medicines (distinct names)',
+       count(distinct medicine), count(distinct medicine) filter (where is_matched)
+from nlem
+union all
+select 'nlem', 'Formulations', count(*), count(*) filter (where is_matched) from nlem
+union all
+select 'nppa', 'Ceiling prices (formulations)', count(*), count(*) filter (where is_matched) from nppa
+union all
+select 'nppa', 'Ceiling prices, matched through RxNav name search', count(*),
+       count(*) filter (where match_method = 'rxnav_search') from nppa

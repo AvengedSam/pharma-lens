@@ -1,5 +1,6 @@
 """Land delimited text files as Parquet. Every column stays text: typing happens in dbt."""
 
+import csv
 from pathlib import Path
 
 import duckdb
@@ -20,6 +21,7 @@ def text_to_parquet(
     quote: str = '"',
     constants: dict[str, str] | None = None,
     encoding: str = "utf-8",
+    source_file: str | None = None,
 ) -> int:
     """Copy a delimited file to Parquet and return its row count.
 
@@ -27,6 +29,7 @@ def text_to_parquet(
     keep: only these columns (names are lower-cased first); a column the file
           lacks comes through as null, so every period has the same shape.
     constants: extra text columns added to every row, such as the year or quarter.
+    source_file: the name kept in _source_file (defaults to src's name).
     """
     dest.parent.mkdir(parents=True, exist_ok=True)
     options = [
@@ -50,7 +53,7 @@ def text_to_parquet(
     else:
         columns = "*"
     extras = "".join(f", {_literal(v)} as {k}" for k, v in (constants or {}).items())
-    extras += f", {_literal(src.name)} as _source_file"
+    extras += f", {_literal(source_file or src.name)} as _source_file"
     try:
         con.execute(
             f"copy (select {columns}{extras} from {source}) "
@@ -59,3 +62,24 @@ def text_to_parquet(
         return con.execute(f"select count(*) from read_parquet({_literal(str(dest))})").fetchone()[0]
     finally:
         con.close()
+
+
+def rows_to_parquet(
+    rows: list[dict[str, str]],
+    fields: list[str],
+    dest: Path,
+    *,
+    source_file: str,
+    constants: dict[str, str] | None = None,
+) -> int:
+    """Land rows read out of a PDF or web page, through the same path as delimited files."""
+    staging = dest.with_name(dest.stem + ".rows.csv")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with staging.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows({k: row.get(k, "") for k in fields} for row in rows)
+    try:
+        return text_to_parquet(staging, dest, constants=constants, source_file=source_file)
+    finally:
+        staging.unlink(missing_ok=True)
