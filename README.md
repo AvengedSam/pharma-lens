@@ -13,7 +13,15 @@ python -m pharma_lens ingest faers --from 2021q1
 cd dbt && dbt build --profiles-dir .
 ```
 
-Set `PHARMA_LENS_DATA` to keep the data outside the repo. Part D downloads run on GitHub Actions (`Part D download`).
+Set `PHARMA_LENS_DATA` to keep the data outside the repo.
+
+data.cms.gov doesn't answer every network, so Part D downloads run on GitHub Actions (`Part D download`). To use them locally, download the run's `partd-lake` artifact, copy its `partd` folder into `lake/` and add its `_loads/loads.jsonl` lines to the local load log:
+
+```
+gh run download <run id> -n partd-lake -D <empty folder>
+```
+
+Part D has no product codes, only brand and generic names, so it's matched to RxNorm by name. Drug totals use the "Overall" rows; the per-manufacturer rows repeat the same spend.
 
 `rxnav-history` looks up old Medicaid NDCs that the current RxNorm release no longer lists. Its answers are saved in `dbt/seeds`, so each NDC is only looked up once.
 

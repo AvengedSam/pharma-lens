@@ -50,6 +50,40 @@ models:
               arguments:
                 values: ['active_ingredient', 'drug_name_exact', 'drug_name_stripped', 'unmatched']
 
+  - name: stg_partd__spending_by_drug
+    columns:
+      - name: year
+        data_tests: [not_null]
+      - name: total_spending_usd
+        data_tests: [not_null]
+
+  - name: stg_partd__spending_quarterly
+    columns:
+      - name: through_quarter
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4]
+                quote: false
+
+  - name: stg_partd__geography_by_drug
+    columns:
+      - name: geo_level
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['National', 'State']
+      - name: total_drug_cost_usd
+        data_tests: [not_null]
+
+  - name: int_partd__drug_name_map
+    columns:
+      - name: match_method
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['generic_name', 'brand_name', 'name_stripped', 'unmatched']
+
   - name: int_drug__drugs
     columns:
       - name: drug_key

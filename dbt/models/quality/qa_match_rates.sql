@@ -17,6 +17,23 @@ faers_primary as (
       on f.active_ingredient_raw is not distinct from d.active_ingredient_raw
      and f.drug_name_raw is not distinct from d.drug_name_raw
     where d.role = 'PS'
+),
+
+partd_annual as (
+    -- 'Overall' rows only: the per-manufacturer rows repeat the same spend
+    select s.*, p.drug_key is not null as is_matched, p.match_method
+    from {{ ref('stg_partd__spending_by_drug') }} s
+    left join {{ ref('int_partd__drug_name_map') }} p
+      on p.brand_name = s.brand_name and p.generic_name = s.generic_name
+    where s.is_overall
+),
+
+partd_state as (
+    select g.*, p.drug_key is not null as is_matched
+    from {{ ref('stg_partd__geography_by_drug') }} g
+    left join {{ ref('int_partd__drug_name_map') }} p
+      on p.brand_name = g.brand_name and p.generic_name = g.generic_name
+    where not g.is_national
 )
 
 select 'medicaid' as source, 'NDCs' as measure,
@@ -38,3 +55,23 @@ select 'faers', 'Primary suspect, matched on active ingredient', count(*),
 union all
 select 'faers', 'Primary suspect, matched on drug name (exact or stripped)', count(*),
        count(*) filter (where match_method in ('drug_name_exact', 'drug_name_stripped')) from faers_primary
+union all
+select 'partd', 'Brand and generic name pairs (annual file)',
+       count(distinct (brand_name, generic_name)),
+       count(distinct (brand_name, generic_name)) filter (where is_matched)
+from partd_annual
+union all
+select 'partd', 'Spending USD, all years (annual file)',
+       sum(total_spending_usd)::bigint,
+       (sum(total_spending_usd) filter (where is_matched))::bigint
+from partd_annual
+union all
+select 'partd', 'Spending USD, matched on brand name or stripped name',
+       sum(total_spending_usd)::bigint,
+       (sum(total_spending_usd) filter (where match_method in ('brand_name', 'name_stripped')))::bigint
+from partd_annual
+union all
+select 'partd', 'Drug cost USD, state rows (geography file)',
+       sum(total_drug_cost_usd)::bigint,
+       (sum(total_drug_cost_usd) filter (where is_matched))::bigint
+from partd_state

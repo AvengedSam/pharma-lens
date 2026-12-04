@@ -4,6 +4,8 @@ with keys as (
     select drug_key from {{ ref('int_drug__ndc_map') }}
     union
     select drug_key from {{ ref('int_faers__drug_name_map') }} where drug_key is not null
+    union
+    select drug_key from {{ ref('int_partd__drug_name_map') }} where drug_key is not null
 ),
 
 ingredient_names as (
