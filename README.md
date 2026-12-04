@@ -6,7 +6,7 @@ Not medical advice. A safety signal means a side effect is reported unusually of
 
 ## What you can open
 
-- **Live page** (`site/`): three pages, Overview, Drug profile and Data quality. Search a drug (atorvastatin, Lipitor, paracetamol), and the page shows its US spending over five years, a state map, its reported side effects with the signals flagged, and its Indian status and ceiling prices. Every number is a SQL query that runs in your browser with DuckDB-WASM. It works on a phone.
+- **Live page** ([pharma-lens-psi.vercel.app](https://pharma-lens-psi.vercel.app), source in `site/`): three pages, Overview, Drug profile and Data quality. Search a drug (atorvastatin, Lipitor, paracetamol), and the page shows its US spending over five years, a state map, its reported side effects with the signals flagged, and its Indian status and ceiling prices. Every number is a SQL query that runs in your browser with DuckDB-WASM. It works on a phone.
 - **Power BI report** (`powerbi/PharmaLens.pbip`): the same three pages, on a semantic model whose measures are written in DAX, including PRR and its signal rule.
 - **The pipeline** (`src/`, `dbt/`): Python downloads and reads the sources, dbt on DuckDB cleans and matches them, and tests run on every push.
 
